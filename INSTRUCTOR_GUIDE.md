@@ -243,8 +243,8 @@ Al terminar, el participante podrá:
 
 Los 35 minutos de `13_agent_skills` salen de la sección 4 de `12_deep_agents` (10: su demostración de *skills* pasó a `13`), del despliegue (5), del grafo de la demo (5), de las preguntas finales (5) y de la regresión al cambiar de modelo (10), que queda como lectura de `16_demo_final_integradora` porque el método ya se practicó en `14_evaluacion_y_observabilidad`.
 
-Para que `13_agent_skills` quepa en 35 minutos, estas partes están marcadas en el *notebook* como «📖 Lectura opcional» y no se recorren en clase (se ejecutan igual; nada de lo demás depende de ellas):
-* Sección 3: la comparación de *tokens* entre el catálogo y las instrucciones completas (`count_tokens_approximately()`).
+Para que `13_agent_skills` quepa en 35 minutos, estas partes están marcadas en el *notebook* como «📖 Lectura opcional» y no se recorren en clase (se ejecutan igual; las celdas que siguen no dependen de ellas):
+* Sección 3: la comparación de *tokens* entre el catálogo y las instrucciones completas. El bloque de sintaxis de `count_tokens_approximately()` sí se ve en clase (1 minuto), porque lo usa el *middleware* `espiar` de la demostración con modelo falso.
 * Sección 3: la demostración del agente hecho a mano con *Gemini*; la sección 4 hace la misma prueba con `SkillsMiddleware`.
 * Sección 4: la segunda petición con *Gemini* (la que no debe activar ninguna *skill*, que se practica en el reto 2), la clave `skills_metadata` y la relación con `create_deep_agent()`.
 
