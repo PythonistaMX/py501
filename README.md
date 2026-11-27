@@ -79,7 +79,7 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 ### Cómo funciona el material
 
 * **Piezas:** *notebooks* del alumno (la fuente de la verdad del taller), sus versiones resueltas en `soluciones/`, los datos del caso ficticio en `data/`, el servidor MCP en `mcp_servers/` y la guía del instructor (`INSTRUCTOR_GUIDE.md`).
-* **Ejercicios:** los *notebooks* `02` a `14` tienen **ejercicios básicos** y **retos opcionales**; se trabajan en clase y como práctica. `00` y `01` no tienen ejercicios porque preparan el entorno (claves y verificación), y `15` tampoco, porque es la demo del instructor y la referencia para construir tu propio agente.
+* **Ejercicios:** los *notebooks* `02` a `14` tienen **ejercicios básicos** y **retos opcionales**; se trabajan en clase y como práctica. `00` y `01` no tienen ejercicios porque preparan el entorno (claves y verificación), y `16` tampoco, porque es la demo del instructor y la referencia para construir tu propio agente.
 * **Bloques y *notebooks*:** cada bloque de 2 horas abarca uno o varios *notebooks*, en orden; la guía del instructor detalla la agenda de cada bloque.
 * **Versión:** cada edición del taller corresponde a una etiqueta (*tag*) de este repositorio; usa la etiqueta que te indique el instructor para tener exactamente el mismo material.
 
@@ -99,9 +99,9 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 - [10_patrones_multiagente.ipynb](10_patrones_multiagente.ipynb)
 - [11_memoria_de_largo_plazo.ipynb](11_memoria_de_largo_plazo.ipynb)
 - [12_deep_agents.ipynb](12_deep_agents.ipynb)
-- [13_evaluacion_y_observabilidad.ipynb](13_evaluacion_y_observabilidad.ipynb)
-- [14_seguridad_costos_y_despliegue.ipynb](14_seguridad_costos_y_despliegue.ipynb)
-- [15_demo_final_integradora.ipynb](15_demo_final_integradora.ipynb)
+- [14_evaluacion_y_observabilidad.ipynb](14_evaluacion_y_observabilidad.ipynb)
+- [15_seguridad_costos_y_despliegue.ipynb](15_seguridad_costos_y_despliegue.ipynb)
+- [16_demo_final_integradora.ipynb](16_demo_final_integradora.ipynb)
 
 #### 🔹 Módulo 1: Fundamentos de sistemas agénticos
 * `00` - Claves de API: qué es un secreto, el modelo del taller (*Gemini*), obtener las claves de *Gemini* y *LangSmith*, guardarlas como secretos de *Codespaces*, verificarlas sin mostrarlas, auditar que no haya claves en el repositorio, errores comunes, fugas, ejecución local y secretos de GitHub Actions.
@@ -131,15 +131,15 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 * `12` - `create_deep_agent`: lista de tareas, sistema de archivos virtual y subagentes; cuándo usar cada nivel de abstracción; qué es un *harness*; `execute` y *sandboxes*; instrucciones con `AGENTS.md` y *skills* con revelación progresiva; riesgo de *skills* de terceros y permisos de archivos.
 
 #### 🔹 Módulo 8: Evaluación y observabilidad
-* `13` - Conjunto de 15 casos típicos, límite y adversarios; evaluación de respuesta y trayectoria; regresiones; LLM como juez; experimentos en *LangSmith*.
+* `14` - Conjunto de 15 casos típicos, límite y adversarios; evaluación de respuesta y trayectoria; regresiones; LLM como juez; experimentos en *LangSmith*.
 
 #### 🔹 Módulo 9: Seguridad, costos y despliegue
-* `14` - Inyección directa e indirecta y defensa en profundidad; costo por conversación; despliegue como servicio con *LangSmith Deployment* (`langgraph dev`), contenedor propio y *runtimes* de nube; lista de verificación de 20 puntos.
+* `15` - Inyección directa e indirecta y defensa en profundidad; costo por conversación; despliegue como servicio con *LangSmith Deployment* (`langgraph dev`), contenedor propio y *runtimes* de nube; lista de verificación de 20 puntos.
 
 #### 🔹 Módulo 10: Demo final
-* `15` - Sistema completo: RAG, MCP, grafo con clasificador, *middleware*, memoria por usuario y prueba de regresión.
+* `16` - Sistema completo: RAG, MCP, grafo con clasificador, *middleware*, memoria por usuario y prueba de regresión.
 
-> **📝 Nota:** Las celdas `# TU CÓDIGO AQUÍ` y **✍️ Tu respuesta** son para ti. Las versiones resueltas están en `soluciones/` (`NN_..._soluciones.ipynb`); `00`, `01` y `15` no tienen ejercicios. Cada *notebook* es independiente y se puede abrir y ejecutar por separado.
+> **📝 Nota:** Las celdas `# TU CÓDIGO AQUÍ` y **✍️ Tu respuesta** son para ti. Las versiones resueltas están en `soluciones/` (`NN_..._soluciones.ipynb`); `00`, `01` y `16` no tienen ejercicios. Cada *notebook* es independiente y se puede abrir y ejecutar por separado.
 
 #### 📁 Datos y servicios
 * `data/politicas/` - Políticas internas de *Andina Logística* (empresa ficticia): vacaciones, equipo de cómputo y gastos de viaje.

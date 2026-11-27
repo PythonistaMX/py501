@@ -6,13 +6,13 @@ Guía operativa para impartir **Py501 · Aplicaciones Agénticas con LangChain**
 
 Los *notebooks* se numeran por tema, en orden, a lo largo de todo el taller; cada bloque abarca uno o varios, como indica la agenda de cada bloque más abajo.
 
-Cada *notebook* es independiente: tiene su propia celda de preparación (`RAIZ`, `DATA`, `POLITICAS`, `MODELO`, `EMBEDDINGS` y verificación de la clave) y, cuando necesita herramientas de un *notebook* anterior, las vuelve a definir. Los temas con ejercicios tienen su versión resuelta en `soluciones/NN_tema_soluciones.ipynb`; `00`, `01` y `15` no tienen ejercicios ni soluciones. `00_claves_de_api_y_secretos.ipynb` se resuelve en los **primeros 25 minutos del bloque 1**, guiado por el instructor; no es trabajo previo.
+Cada *notebook* es independiente: tiene su propia celda de preparación (`RAIZ`, `DATA`, `POLITICAS`, `MODELO`, `EMBEDDINGS` y verificación de la clave) y, cuando necesita herramientas de un *notebook* anterior, las vuelve a definir. Los temas con ejercicios tienen su versión resuelta en `soluciones/NN_tema_soluciones.ipynb`; `00`, `01` y `16` no tienen ejercicios ni soluciones. `00_claves_de_api_y_secretos.ipynb` se resuelve en los **primeros 25 minutos del bloque 1**, guiado por el instructor; no es trabajo previo.
 
-**Modelo del taller:** *Gemini* (`google_genai:gemini-3.8-flash` y `google_genai:gemini-embedding-001`). Antes de cada edición, el material se ensaya con esa configuración; otros proveedores solo aparecen en los ejercicios de comparación de `03` y `13`. Dilo explícitamente en el bloque 1: el código es portable, pero en clase todos usan *Gemini*.
+**Modelo del taller:** *Gemini* (`google_genai:gemini-3.8-flash` y `google_genai:gemini-embedding-001`). Antes de cada edición, el material se ensaya con esa configuración; otros proveedores solo aparecen en los ejercicios de comparación de `03` y `14`. Dilo explícitamente en el bloque 1: el código es portable, pero en clase todos usan *Gemini*.
 
 **Hilo conductor:** el asistente de soporte interno de *Andina Logística* (empresa ficticia). Las políticas están en `data/politicas/` y el servidor MCP de tickets en `mcp_servers/tickets_server.py`.
 
-**Proporción:** cerca de 60% teoría y casos de diseño, 30% laboratorios (`04`, `06`, `07`, `08`, `09`, `11`, `13`) y 10% demo final (`15`).
+**Proporción:** cerca de 60% teoría y casos de diseño, 30% laboratorios (`04`, `06`, `07`, `08`, `09`, `11`, `14`) y 10% demo final (`16`).
 
 ## Objetivos y agenda por bloque
 
@@ -185,7 +185,7 @@ Al terminar, el participante podrá:
 
 ### Bloque 7 · Módulos 8 y 9: Evaluación y seguridad
 
-**Notebooks:** [`13_evaluacion_y_observabilidad`](13_evaluacion_y_observabilidad.ipynb), [`14_seguridad_costos_y_despliegue`](14_seguridad_costos_y_despliegue.ipynb).
+**Notebooks:** [`14_evaluacion_y_observabilidad`](14_evaluacion_y_observabilidad.ipynb), [`15_seguridad_costos_y_despliegue`](15_seguridad_costos_y_despliegue.ipynb).
 
 **Descripción:** En este bloque se medirá el agente con un conjunto de prueba, se controlarán regresiones y se demostrará una inyección indirecta con sus defensas.
 
@@ -201,16 +201,16 @@ Al terminar, el participante podrá:
 
 | Min | Actividad | Notebook |
 |---|---|---|
-| 15 | ¿Qué se evalúa?; conjunto de prueba, evaluadores y umbral de aceptación | `13_evaluacion_y_observabilidad` |
-| 25 | Ejercicio 1: corregir el peor caso sin regresiones | `13_evaluacion_y_observabilidad` |
-| 20 | LLM como juez (ejercicio 2) | `13_evaluacion_y_observabilidad` |
-| 20 | El experimento en *LangSmith* | `13_evaluacion_y_observabilidad` |
+| 15 | ¿Qué se evalúa?; conjunto de prueba, evaluadores y umbral de aceptación | `14_evaluacion_y_observabilidad` |
+| 25 | Ejercicio 1: corregir el peor caso sin regresiones | `14_evaluacion_y_observabilidad` |
+| 20 | LLM como juez (ejercicio 2) | `14_evaluacion_y_observabilidad` |
+| 20 | El experimento en *LangSmith* | `14_evaluacion_y_observabilidad` |
 | 5 | Receso | — |
-| 35 | Inyección directa e indirecta, defensas y ejercicio 1 (defender el agente); permisos y *sandboxes* se vieron en `12_deep_agents` | `14_seguridad_costos_y_despliegue` |
+| 35 | Inyección directa e indirecta, defensas y ejercicio 1 (defender el agente); permisos y *sandboxes* se vieron en `12_deep_agents` | `15_seguridad_costos_y_despliegue` |
 
 ### Bloque 8 · Módulos 9 y 10: Costos, despliegue y demo final
 
-**Notebooks:** [`12_deep_agents`](12_deep_agents.ipynb) (sección 4), [`14_seguridad_costos_y_despliegue`](14_seguridad_costos_y_despliegue.ipynb), [`15_demo_final_integradora`](15_demo_final_integradora.ipynb).
+**Notebooks:** [`12_deep_agents`](12_deep_agents.ipynb) (sección 4), [`15_seguridad_costos_y_despliegue`](15_seguridad_costos_y_despliegue.ipynb), [`16_demo_final_integradora`](16_demo_final_integradora.ipynb).
 
 **Descripción:** En este bloque se estimarán costos, se revisarán las opciones de despliegue y la lista de verificación, y el instructor presentará el sistema completo.
 
@@ -227,14 +227,14 @@ Al terminar, el participante podrá:
 | Min | Actividad | Notebook |
 |---|---|---|
 | 20 | Instrucciones permanentes (`AGENTS.md`), *skills* y riesgo de *skills* de terceros (sección 4) | `12_deep_agents` |
-| 15 | Costos y ejercicio 2 (costo mensual) | `14_seguridad_costos_y_despliegue` |
-| 15 | Despliegue como servicio: conceptos, `langgraph dev` y llamada con `langgraph_sdk` | `14_seguridad_costos_y_despliegue` |
-| 5 | Lista de verificación para producción | `14_seguridad_costos_y_despliegue` |
+| 15 | Costos y ejercicio 2 (costo mensual) | `15_seguridad_costos_y_despliegue` |
+| 15 | Despliegue como servicio: conceptos, `langgraph dev` y llamada con `langgraph_sdk` | `15_seguridad_costos_y_despliegue` |
+| 5 | Lista de verificación para producción | `15_seguridad_costos_y_despliegue` |
 | 5 | Receso | — |
-| 5 | Demo: arquitectura y piezas | `15_demo_final_integradora` |
-| 20 | Demo: RAG + MCP + *middleware* + memoria | `15_demo_final_integradora` |
-| 15 | Demo: el grafo completo e interrupción anidada | `15_demo_final_integradora` |
-| 10 | Demo: regresión al cambiar de modelo | `15_demo_final_integradora` |
+| 5 | Demo: arquitectura y piezas | `16_demo_final_integradora` |
+| 20 | Demo: RAG + MCP + *middleware* + memoria | `16_demo_final_integradora` |
+| 15 | Demo: el grafo completo e interrupción anidada | `16_demo_final_integradora` |
+| 10 | Demo: regresión al cambiar de modelo | `16_demo_final_integradora` |
 | 10 | Preguntas y cierre | — |
 
 ## Resultados de aprendizaje por módulo
