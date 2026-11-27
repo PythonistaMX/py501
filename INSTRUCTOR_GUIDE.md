@@ -241,7 +241,7 @@ Al terminar, el participante podrá:
 | 10 | Demo: el grafo completo e interrupción anidada | `16_demo_final_integradora` |
 | 5 | Preguntas y cierre | — |
 
-Los 35 minutos de `13_agent_skills` salen de la sección 4 de `12_deep_agents` (10: sus *skills* y sus retos pasaron a `13`), del despliegue (5), del grafo de la demo (5), de las preguntas finales (5) y de la regresión al cambiar de modelo (10), que queda como lectura de `16_demo_final_integradora` porque el método ya se practicó en `14_evaluacion_y_observabilidad`. Esta distribución está pendiente de aprobación.
+Los 35 minutos de `13_agent_skills` salen de la sección 4 de `12_deep_agents` (10: sus *skills* y sus retos pasaron a `13`), del despliegue (5), del grafo de la demo (5), de las preguntas finales (5) y de la regresión al cambiar de modelo (10), que queda como lectura de `16_demo_final_integradora` porque el método ya se practicó en `14_evaluacion_y_observabilidad`.
 
 ## Resultados de aprendizaje por módulo
 
