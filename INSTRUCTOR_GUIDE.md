@@ -228,10 +228,10 @@ Al terminar, el participante podrá:
 | Min | Actividad | Notebook |
 |---|---|---|
 | 10 | Instrucciones permanentes (`AGENTS.md`), parámetro `memory` y permisos de archivos (sección 4) | `12_deep_agents` |
-| 10 | El formato *Agent Skills*: estructura, encabezado, revelación progresiva y validación (secciones 1 y 2) | `13_agent_skills` |
-| 10 | Revelación progresiva hecha a mano con modelo falso (sección 3) | `13_agent_skills` |
-| 10 | `SkillsMiddleware`: herramientas reveladas, *skills* fijadas y demostración con *Gemini* (sección 4) | `13_agent_skills` |
-| 5 | Riesgos y descripciones (sección 5); los ejercicios 1 y 2 quedan como práctica | `13_agent_skills` |
+| 12 | El formato *Agent Skills*: qué es una *skill* y dónde poner cada tipo de conocimiento (sección 1, 5 min); encabezado y validación, con las salidas del validador sin recorrerlo línea por línea (sección 2, 7 min) | `13_agent_skills` |
+| 12 | Revelación progresiva hecha a mano con modelo falso (sección 3) | `13_agent_skills` |
+| 9 | `SkillsMiddleware`: herramientas reveladas, *skills* fijadas y una demostración con *Gemini* (sección 4) | `13_agent_skills` |
+| 2 | Riesgos y descripciones (sección 5); los ejercicios 1 y 2 y los retos quedan como práctica | `13_agent_skills` |
 | 15 | Costos y ejercicio 2 (costo mensual) | `15_seguridad_costos_y_despliegue` |
 | 10 | Despliegue como servicio: conceptos, `langgraph dev` y llamada con `langgraph_sdk` | `15_seguridad_costos_y_despliegue` |
 | 5 | Lista de verificación para producción | `15_seguridad_costos_y_despliegue` |
@@ -241,7 +241,14 @@ Al terminar, el participante podrá:
 | 10 | Demo: el grafo completo e interrupción anidada | `16_demo_final_integradora` |
 | 5 | Preguntas y cierre | — |
 
-Los 35 minutos de `13_agent_skills` salen de la sección 4 de `12_deep_agents` (10: sus *skills* y sus retos pasaron a `13`), del despliegue (5), del grafo de la demo (5), de las preguntas finales (5) y de la regresión al cambiar de modelo (10), que queda como lectura de `16_demo_final_integradora` porque el método ya se practicó en `14_evaluacion_y_observabilidad`.
+Los 35 minutos de `13_agent_skills` salen de la sección 4 de `12_deep_agents` (10: su demostración de *skills* pasó a `13`), del despliegue (5), del grafo de la demo (5), de las preguntas finales (5) y de la regresión al cambiar de modelo (10), que queda como lectura de `16_demo_final_integradora` porque el método ya se practicó en `14_evaluacion_y_observabilidad`.
+
+Para que `13_agent_skills` quepa en 35 minutos, estas partes están marcadas en el *notebook* como «📖 Lectura opcional» y no se recorren en clase (se ejecutan igual; nada de lo demás depende de ellas):
+* Sección 3: la comparación de *tokens* entre el catálogo y las instrucciones completas (`count_tokens_approximately()`).
+* Sección 3: la demostración del agente hecho a mano con *Gemini*; la sección 4 hace la misma prueba con `SkillsMiddleware`.
+* Sección 4: la segunda petición con *Gemini* (la que no debe activar ninguna *skill*, que se practica en el reto 2), la clave `skills_metadata` y la relación con `create_deep_agent()`.
+
+Si el ensayo muestra que sobra tiempo, la comparación de *tokens* es la primera parte que conviene recuperar en clase.
 
 ## Resultados de aprendizaje por módulo
 
