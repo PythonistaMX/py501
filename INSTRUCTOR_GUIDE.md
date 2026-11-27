@@ -22,7 +22,7 @@ Los ejercicios que no alcancen a resolverse en clase quedan como práctica; los 
 
 **Notebooks:** [`00_claves_de_api_y_secretos`](00_claves_de_api_y_secretos.ipynb), [`01_bienvenida_y_entorno`](01_bienvenida_y_entorno.ipynb), [`02_que_es_un_agente`](02_que_es_un_agente.ipynb), [`03_ecosistema_langchain_v1`](03_ecosistema_langchain_v1.ipynb).
 
-**Descripción:** En este bloque se crearán las claves de API como secretos de *Codespaces*, se verificará el entorno, se construirá a mano el ciclo de un agente y se recorrerá el ecosistema *LangChain* 1.x.
+**Descripción:** En este bloque se crearán las claves de API como secretos de *Codespaces*, se verificará el entorno, se construirá a mano el ciclo de un agente, se recorrerá el ecosistema *LangChain* 1.x y se armará la primera cadena con LCEL (*LangChain Expression Language*).
 
 **Objetivo:** Entender qué es un agente **construyendo su ciclo a mano** y decidir cuándo conviene usarlo.
 
@@ -32,6 +32,7 @@ Al terminar, el participante podrá:
 3. Identificar los modos de falla de un agente y su defensa.
 4. Explicar qué es un *LLM*, un *token* y la ventana de contexto, y distinguir modelo, agente y *harness*.
 5. Explicar por qué se usa *LangChain* frente a otras opciones e inicializar modelos de cualquier proveedor con `init_chat_model`.
+6. Explicar la interfaz `Runnable` y armar una cadena LCEL con `ChatPromptTemplate`, un modelo y `StrOutputParser`.
 
 **Agenda (120 min):**
 
@@ -39,24 +40,27 @@ Al terminar, el participante podrá:
 |---|---|---|
 | 10 | Bienvenida, reglas del taller y modelo del taller (*Gemini*) | `01_bienvenida_y_entorno` |
 | 25 | Claves de *Gemini* y *LangSmith*, secretos de *Codespaces* y verificación (incluye holgura para problemas de claves) | `00_claves_de_api_y_secretos` |
-| 10 | Verificación del entorno y conceptos básicos del modelo (*LLM*, *token*, mensaje de sistema, ventana de contexto) | `01_bienvenida_y_entorno` |
+| 8 | Verificación del entorno y conceptos básicos del modelo (*LLM*, *token*, mensaje de sistema, ventana de contexto) | `01_bienvenida_y_entorno` |
 | 15 | Del modelo al agente; herramienta; niveles de autonomía | `02_que_es_un_agente` |
-| 25 | El ciclo a mano, modelo, agente y *harness*, y ejercicio 1 (pasos y tokens) | `02_que_es_un_agente` |
+| 21 | El ciclo a mano, modelo, agente y *harness*, y ejercicio 1 (pasos y tokens; lo que falte queda como práctica) | `02_que_es_un_agente` |
 | 5 | Receso | — |
 | 10 | Patrones, modos de falla, permisos mínimos y caso de diseño (ejercicio 2) | `02_que_es_un_agente` |
-| 10 | ¿Por qué *LangChain*? Criterios frente a otras opciones | `03_ecosistema_langchain_v1` |
-| 10 | Mapa de paquetes, modelos intercambiables, temperatura y razonamiento, modelos locales | `03_ecosistema_langchain_v1` |
+| 7 | ¿Por qué *LangChain*? Criterios frente a otras opciones | `03_ecosistema_langchain_v1` |
+| 7 | Mapa de paquetes, modelos intercambiables, temperatura y razonamiento (modelos locales, como lectura) | `03_ecosistema_langchain_v1` |
+| 12 | Cadenas con LCEL, parte A: la interfaz `Runnable`, `ChatPromptTemplate`, `StrOutputParser`, el operador `\|` y la primera cadena | `03_ecosistema_langchain_v1` (sección 3) |
+
+Los 12 minutos de LCEL salen de recortar la verificación del entorno (2), «¿Por qué *LangChain*?» (3), el mapa de paquetes (3, con modelos locales como lectura) y el ejercicio 1 de `02` (4): si no se termina en clase, se completa como práctica.
 
 ### Bloque 2 · Módulos 2 y 3: Primer agente y diseño de herramientas
 
-**Notebooks:** [`03_ecosistema_langchain_v1`](03_ecosistema_langchain_v1.ipynb) (sección 3), [`04_primer_agente_con_create_agent`](04_primer_agente_con_create_agent.ipynb), [`05_herramientas_y_contexto`](05_herramientas_y_contexto.ipynb).
+**Notebooks:** [`03_ecosistema_langchain_v1`](03_ecosistema_langchain_v1.ipynb) (secciones 3 y 4), [`04_primer_agente_con_create_agent`](04_primer_agente_con_create_agent.ipynb), [`05_herramientas_y_contexto`](05_herramientas_y_contexto.ipynb).
 
-**Descripción:** En este bloque se construirá el primer agente con `create_agent` y se estudiará cómo el diseño de herramientas y del contexto determina su calidad.
+**Descripción:** En este bloque se completarán las cadenas con LCEL y la salida estructurada, se construirá el primer agente con `create_agent` y se estudiará cómo el diseño de herramientas y del contexto determina su calidad.
 
 **Objetivo:** Construir un agente funcional y **diagnosticar su comportamiento con trazas**.
 
 Al terminar, el participante podrá:
-1. Obtener salida estructurada con `with_structured_output`.
+1. Ejecutar cadenas LCEL con `invoke`, `batch` y `stream`, y obtener salida estructurada con *Pydantic* y `with_structured_output`.
 2. Escribir herramientas con tipos, *docstrings* y errores útiles.
 3. Crear un agente con `create_agent`, `response_format` y *streaming*.
 4. Leer una traza en *LangSmith* para explicar qué hizo el agente.
@@ -66,14 +70,17 @@ Al terminar, el participante podrá:
 
 | Min | Actividad | Notebook |
 |---|---|---|
-| 15 | Salida estructurada y ejercicio 1 (el ejercicio 2 queda como práctica) | `03_ecosistema_langchain_v1` |
+| 13 | Cadenas con LCEL, parte B: `batch()`, `stream()`, `JsonOutputParser`, `RunnableLambda` y ejercicio 1 (cadena con la política) | `03_ecosistema_langchain_v1` (sección 3) |
+| 20 | *Pydantic*, salida estructurada, cadena con `with_structured_output` y ejercicio 2 (el ejercicio 3 queda como práctica) | `03_ecosistema_langchain_v1` (sección 4) |
 | 15 | Herramientas y ejercicio 1 (`crear_ticket`) | `04_primer_agente_con_create_agent` |
-| 15 | El agente, su grafo y las trazas | `04_primer_agente_con_create_agent` |
-| 20 | Salida estructurada del agente, *streaming* y ejercicio 2 (*docstring*) | `04_primer_agente_con_create_agent` |
+| 12 | El agente (un `Runnable`), su grafo y las trazas | `04_primer_agente_con_create_agent` |
+| 15 | Salida estructurada del agente, *streaming* y ejercicio 2 (*docstring*) | `04_primer_agente_con_create_agent` |
 | 5 | Receso | — |
-| 15 | Ingeniería de contexto | `05_herramientas_y_contexto` |
-| 25 | Diseño de herramientas y ejercicios 1 y 2 | `05_herramientas_y_contexto` |
-| 10 | Errores útiles, salidas acotadas y cierre | `05_herramientas_y_contexto` |
+| 12 | Ingeniería de contexto | `05_herramientas_y_contexto` |
+| 21 | Diseño de herramientas, ejercicio 1 y ejercicio 2 comentado en grupo (lo que falte queda como práctica) | `05_herramientas_y_contexto` |
+| 7 | Errores útiles, salidas acotadas y cierre | `05_herramientas_y_contexto` |
+
+Los 18 minutos extra de `03` (LCEL, parte B, y el cuadro de *Pydantic*) salen de `04` (8: `invoke()` y `stream()` ya se conocen por la interfaz `Runnable`) y de `05` (10: el ejercicio 2 se comenta en grupo en lugar de resolverse en silencio).
 
 ### Bloque 3 · Módulos 3 y 4: RAG y MCP
 
@@ -233,7 +240,7 @@ Al terminar, el participante podrá:
 ## Resultados de aprendizaje por módulo
 
 - 1. Fundamentos: explicar el ciclo de un agente y elegir el nivel de autonomía adecuado.
-- 2. Ecosistema *LangChain* v1: construir agentes con `create_agent` con cualquier proveedor.
+- 2. Ecosistema *LangChain* v1: armar cadenas con LCEL y construir agentes con `create_agent` con cualquier proveedor.
 - 3. Herramientas, contexto y RAG: diseñar herramientas y contexto; implementar RAG agéntico.
 - 4. MCP: conectar agentes a sistemas mediante MCP y reconocer sus riesgos.
 - 5. *Middleware*: agregar aprobación humana, protección de datos y límites.
