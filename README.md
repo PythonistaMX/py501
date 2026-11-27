@@ -47,6 +47,7 @@ Un taller de **8 bloques de 2 horas** sobre *notebooks* de *Jupyter* que corren 
 * **Controlar el ciclo del agente:** *middleware* de aprobación humana, redacción de datos personales y límites.
 * **Diseñar flujos con *LangGraph*:** estado, ejecución durable, interrupciones y patrones multiagente.
 * **Dar memoria a los agentes:** memoria por hilo y por usuario, y agentes profundos para tareas largas.
+* **Empaquetar procedimientos como *Agent Skills*:** el formato abierto `SKILL.md`, revelación progresiva y herramientas que se revelan al leer una *skill*.
 * **Llevar un agente a producción:** evaluación de respuesta y trayectoria, observabilidad, seguridad, costos y despliegue.
 
 ### 🤖 Modelo del taller: Gemini
@@ -71,15 +72,15 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 | 4. MCP | Clientes y servidores MCP, riesgos, comunicación entre agentes (A2A) | «*Model Context Protocol* (MCP) y comunicación entre agentes» |
 | 5. *Middleware* | Aprobación humana, datos personales, límites, *middleware* propio | «*Middleware*: controlar el ciclo del agente» |
 | 6. *LangGraph* | Estado, reductores, *checkpointers*, interrupciones, ejecución durable, supervisor y especialistas | «*LangGraph*: estado, grafos y ejecución durable»<br>«Patrones multiagente: supervisor, traspaso y comparación» |
-| 7. Memoria y *Deep Agents* | Memoria de corto y largo plazo, *store*, planificación, archivos, subagentes, *harness*, permisos y *sandboxes*, `AGENTS.md` y *skills* | «Memoria de corto y largo plazo»<br>«*Deep Agents*: planificación, archivos y subagentes» |
+| 7. Memoria y *Deep Agents* | Memoria de corto y largo plazo, *store*, planificación, archivos, subagentes, *harness*, permisos y *sandboxes*, `AGENTS.md` y *skills*; formato *Agent Skills* (`SKILL.md`), validación, revelación progresiva propia y con `SkillsMiddleware` | «Memoria de corto y largo plazo»<br>«*Deep Agents*: planificación, archivos y subagentes»<br>«*Agent Skills*: procedimientos que el agente carga bajo demanda» |
 | 8. Evaluación y observabilidad | Conjuntos de prueba, respuesta y trayectoria, LLM como juez, experimentos en *LangSmith* | «Evaluación y observabilidad de agentes» |
 | 9. Seguridad, costos y despliegue | Inyección directa e indirecta, costo por conversación, despliegue como servicio, lista de verificación | «Seguridad, costos y despliegue» |
 | 10. Demo final | El sistema completo integrado | «Demo final: el asistente de soporte de punta a punta» |
 
 ### Cómo funciona el material
 
-* **Piezas:** *notebooks* del alumno (la fuente de la verdad del taller), sus versiones resueltas en `soluciones/`, los datos del caso ficticio en `data/`, el servidor MCP en `mcp_servers/` y la guía del instructor (`INSTRUCTOR_GUIDE.md`).
-* **Ejercicios:** los *notebooks* `02` a `14` tienen **ejercicios básicos** y **retos opcionales**; se trabajan en clase y como práctica. `00` y `01` no tienen ejercicios porque preparan el entorno (claves y verificación), y `16` tampoco, porque es la demo del instructor y la referencia para construir tu propio agente.
+* **Piezas:** *notebooks* del alumno (la fuente de la verdad del taller), sus versiones resueltas en `soluciones/`, los datos del caso ficticio en `data/`, el servidor MCP en `mcp_servers/` las pruebas sin claves en `tests/` y la guía del instructor (`INSTRUCTOR_GUIDE.md`).
+* **Ejercicios:** los *notebooks* `02` a `15` tienen **ejercicios básicos** y **retos opcionales**; se trabajan en clase y como práctica. `00` y `01` no tienen ejercicios porque preparan el entorno (claves y verificación), y `16` tampoco, porque es la demo del instructor y la referencia para construir tu propio agente.
 * **Bloques y *notebooks*:** cada bloque de 2 horas abarca uno o varios *notebooks*, en orden; la guía del instructor detalla la agenda de cada bloque.
 * **Versión:** cada edición del taller corresponde a una etiqueta (*tag*) de este repositorio; usa la etiqueta que te indique el instructor para tener exactamente el mismo material.
 
@@ -99,6 +100,7 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 - [10_patrones_multiagente.ipynb](10_patrones_multiagente.ipynb)
 - [11_memoria_de_largo_plazo.ipynb](11_memoria_de_largo_plazo.ipynb)
 - [12_deep_agents.ipynb](12_deep_agents.ipynb)
+- [13_agent_skills.ipynb](13_agent_skills.ipynb)
 - [14_evaluacion_y_observabilidad.ipynb](14_evaluacion_y_observabilidad.ipynb)
 - [15_seguridad_costos_y_despliegue.ipynb](15_seguridad_costos_y_despliegue.ipynb)
 - [16_demo_final_integradora.ipynb](16_demo_final_integradora.ipynb)
@@ -129,6 +131,7 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 #### 🔹 Módulo 7: Memoria y *Deep Agents*
 * `11` - Memoria de corto y largo plazo; *store* por usuario con `ToolRuntime`; olvidar; memoria semántica.
 * `12` - `create_deep_agent`: lista de tareas, sistema de archivos virtual y subagentes; cuándo usar cada nivel de abstracción; qué es un *harness*; `execute` y *sandboxes*; instrucciones con `AGENTS.md` y *skills* con revelación progresiva; riesgo de *skills* de terceros y permisos de archivos.
+* `13` - *Agent Skills*: el formato abierto `SKILL.md` y su encabezado; validación contra la especificación; revelación progresiva hecha a mano con `@wrap_model_call` y herramientas de activación; `SkillsMiddleware` y `FilesystemMiddleware` de `deepagents` con `create_agent`; herramientas reveladas con `include_tools`; *skills* fijadas con `pinned_skills`; riesgos y descripciones que se evalúan.
 
 #### 🔹 Módulo 8: Evaluación y observabilidad
 * `14` - Conjunto de 15 casos típicos, límite y adversarios; evaluación de respuesta y trayectoria; regresiones; LLM como juez; experimentos en *LangSmith*.
@@ -143,6 +146,9 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 
 #### 📁 Datos y servicios
 * `data/politicas/` - Políticas internas de *Andina Logística* (empresa ficticia): vacaciones, equipo de cómputo y gastos de viaje.
+* `data/agente/` - `AGENTS.md` y la *skill* `revisar-politica` de «*Deep Agents*: planificación, archivos y subagentes».
+* `data/skills/` - Biblioteca de *skills* de *Agent Skills*: procedimientos que el agente carga bajo demanda: `comprobar-gastos-de-viaje` (con referencias, plantilla y programa) y `redactar-ticket-de-soporte`.
+* `tests/` - Pruebas sin claves de API de las *skills* (`python -m pytest -q tests`); el *workflow* las ejecuta siempre.
 * `mcp_servers/tickets_server.py` - Servidor MCP simulado de tickets (transporte `stdio`); guarda los tickets en `data/tickets.db`.
 
 ---

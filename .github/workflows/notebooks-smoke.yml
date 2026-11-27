@@ -57,6 +57,12 @@ jobs:
               sys.exit(1)
           PY
 
+      # Pruebas sin claves de API: especificación de las skills, revelación progresiva con un modelo falso y programa de la skill de gastos.
+      - name: Run offline unit tests
+        run: |
+          pip install pytest==9.2.0
+          python -m pytest -q tests
+
       - name: Check MCP tickets server
         env:
           TICKETS_DB: /tmp/tickets.db

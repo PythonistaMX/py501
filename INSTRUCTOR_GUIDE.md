@@ -2,7 +2,7 @@
 
 Guía operativa para impartir **Py501 · Aplicaciones Agénticas con LangChain** con consistencia técnica y pedagógica. El material no fija fechas ni horarios para que sirva en cualquier edición.
 
-## Estructura (8 bloques de 2 horas, 16 *notebooks*)
+## Estructura (8 bloques de 2 horas, 17 *notebooks*)
 
 Los *notebooks* se numeran por tema, en orden, a lo largo de todo el taller; cada bloque abarca uno o varios, como indica la agenda de cada bloque más abajo.
 
@@ -210,9 +210,9 @@ Al terminar, el participante podrá:
 
 ### Bloque 8 · Módulos 9 y 10: Costos, despliegue y demo final
 
-**Notebooks:** [`12_deep_agents`](12_deep_agents.ipynb) (sección 4), [`15_seguridad_costos_y_despliegue`](15_seguridad_costos_y_despliegue.ipynb), [`16_demo_final_integradora`](16_demo_final_integradora.ipynb).
+**Notebooks:** [`12_deep_agents`](12_deep_agents.ipynb) (sección 4), [`13_agent_skills`](13_agent_skills.ipynb), [`15_seguridad_costos_y_despliegue`](15_seguridad_costos_y_despliegue.ipynb), [`16_demo_final_integradora`](16_demo_final_integradora.ipynb).
 
-**Descripción:** En este bloque se estimarán costos, se revisarán las opciones de despliegue y la lista de verificación, y el instructor presentará el sistema completo.
+**Descripción:** En este bloque se empaquetarán procedimientos como *Agent Skills*, se estimarán costos, se revisarán las opciones de despliegue y la lista de verificación, y el instructor presentará el sistema completo.
 
 **Objetivo:** Tener criterios para decir **"esto ya puede salir a producción"**.
 
@@ -221,21 +221,27 @@ Al terminar, el participante podrá:
 2. Servir el agente con `langgraph dev` y elegir entre *LangSmith Deployment*, contenedor propio o *runtimes* de nube.
 3. Aplicar la lista de verificación de 20 puntos a su propio agente.
 4. Dar instrucciones permanentes con `AGENTS.md` y *skills*, y revisar las de terceros antes de activarlas.
+5. Escribir y validar *skills* con el formato *Agent Skills*, explicar la revelación progresiva e implementarla a mano y con `SkillsMiddleware`.
 
 **Agenda (120 min):**
 
 | Min | Actividad | Notebook |
 |---|---|---|
-| 20 | Instrucciones permanentes (`AGENTS.md`), *skills* y riesgo de *skills* de terceros (sección 4) | `12_deep_agents` |
+| 10 | Instrucciones permanentes (`AGENTS.md`), parámetros `memory` y `skills`, y permisos de archivos (sección 4; la demostración de *skills* se ve en `13`) | `12_deep_agents` |
+| 10 | El formato *Agent Skills*: estructura, encabezado, revelación progresiva y validación (secciones 1 y 2) | `13_agent_skills` |
+| 10 | Revelación progresiva hecha a mano con modelo falso (sección 3) | `13_agent_skills` |
+| 10 | `SkillsMiddleware`: herramientas reveladas, *skills* fijadas y demostración con *Gemini* (sección 4) | `13_agent_skills` |
+| 5 | Riesgos y descripciones (sección 5); los ejercicios 1 y 2 quedan como práctica | `13_agent_skills` |
 | 15 | Costos y ejercicio 2 (costo mensual) | `15_seguridad_costos_y_despliegue` |
-| 15 | Despliegue como servicio: conceptos, `langgraph dev` y llamada con `langgraph_sdk` | `15_seguridad_costos_y_despliegue` |
+| 10 | Despliegue como servicio: conceptos, `langgraph dev` y llamada con `langgraph_sdk` | `15_seguridad_costos_y_despliegue` |
 | 5 | Lista de verificación para producción | `15_seguridad_costos_y_despliegue` |
 | 5 | Receso | — |
 | 5 | Demo: arquitectura y piezas | `16_demo_final_integradora` |
 | 20 | Demo: RAG + MCP + *middleware* + memoria | `16_demo_final_integradora` |
-| 15 | Demo: el grafo completo e interrupción anidada | `16_demo_final_integradora` |
-| 10 | Demo: regresión al cambiar de modelo | `16_demo_final_integradora` |
-| 10 | Preguntas y cierre | — |
+| 10 | Demo: el grafo completo e interrupción anidada | `16_demo_final_integradora` |
+| 5 | Preguntas y cierre | — |
+
+Los 35 minutos de `13_agent_skills` salen de la sección 4 de `12_deep_agents` (10: su demostración de *skills* se sustituye por la de `13`), del despliegue (5), del grafo de la demo (5), de las preguntas finales (5) y de la regresión al cambiar de modelo (10), que queda como lectura de `16_demo_final_integradora` porque el método ya se practicó en `14_evaluacion_y_observabilidad`. Esta distribución está pendiente de aprobación.
 
 ## Resultados de aprendizaje por módulo
 
@@ -245,7 +251,7 @@ Al terminar, el participante podrá:
 - 4. MCP: conectar agentes a sistemas mediante MCP y reconocer sus riesgos.
 - 5. *Middleware*: agregar aprobación humana, protección de datos y límites.
 - 6. *LangGraph*: diseñar flujos durables, auditables y multiagente.
-- 7. Memoria y *Deep Agents*: dar memoria por usuario y resolver tareas largas.
+- 7. Memoria y *Deep Agents*: dar memoria por usuario, resolver tareas largas y empaquetar procedimientos como *Agent Skills*.
 - 8. Evaluación: medir respuesta y trayectoria y controlar regresiones.
 - 9. Seguridad, costos y despliegue: aplicar defensa en profundidad, estimar costos y elegir dónde desplegar.
 
@@ -269,7 +275,7 @@ Los secretos de *Codespaces* **no** están disponibles para GitHub Actions. Para
 1. En el repositorio: **Settings → Secrets and variables → Actions → New repository secret**.
 2. Crea `GOOGLE_API_KEY` y `LANGSMITH_API_KEY` con claves **dedicadas a CI** (no tu clave personal), con presupuesto propio.
 
-Sin esos secretos, el *workflow* solo valida la estructura y la sintaxis de los *notebooks* y el servidor MCP, y omite la ejecución.
+Sin esos secretos, el *workflow* solo valida la estructura y la sintaxis de los *notebooks*, ejecuta las pruebas sin claves de `tests/` y revisa el servidor MCP, y omite la ejecución.
 
 ## Riesgos comunes y mitigación
 
@@ -281,4 +287,5 @@ Sin esos secretos, el *workflow* solo valida la estructura y la sintaxis de los 
 - **Tickets acumulados entre bloques:** borrar `data/tickets.db` para empezar de cero; el servidor la recrea.
 - **`execute` con un modelo real:** solo lo demuestra el instructor, sin contenido externo ni *skills* de terceros. `LocalShellBackend` no aísla: desde su terminal se pueden leer las variables de entorno de otros procesos (incluida la clave) y salir de `root_dir`. Los participantes usan la celda con el modelo falso de `12_deep_agents`.
 - **Tabla de alternativas de `03`:** antes de cada edición, confirmar sus datos en la documentación oficial de cada opción.
+- ***Skills* que no se activan con *Gemini* en `13_agent_skills`:** la causa habitual es la descripción; las celdas con modelo falso muestran el mecanismo aunque el modelo real no elija la *skill*. Las *skills* del taller se validan con `python -m pytest -q tests`.
 - **Tiempo insuficiente:** priorizar los laboratorios y dejar los retos como práctica.

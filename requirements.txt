@@ -19,6 +19,8 @@ mcp==1.30.0
 langgraph-cli[inmem]==0.4.42
 # Deep Agents (antes de la 1.0: puede romper compatibilidad entre versiones menores)
 deepagents==0.7.34
+# Encabezados YAML de SKILL.md (se importa directamente en el notebook 13; las pruebas de tests/ usan además pytest)
+pyyaml==6.0.4
 # Cálculo numérico (búsqueda vectorial en memoria)
 numpy>=2.1.3
 # Jupyter
