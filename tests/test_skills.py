@@ -55,9 +55,10 @@ def test_encabezado_cumple_la_especificacion(carpeta):
     assert not nombre.startswith("-") and not nombre.endswith("-") and "--" not in nombre
     assert nombre == os.path.basename(carpeta)
     assert 1 <= len(encabezado["description"].strip()) <= 1024
-    assert len(str(encabezado.get("compatibility", ""))) <= 500
+    if "compatibility" in encabezado:
+        assert 1 <= len(str(encabezado["compatibility"]).strip()) <= 500
     assert set(encabezado) <= CAMPOS
-    assert all(isinstance(v, str) for v in encabezado.get("metadata", {}).values())
+    assert all(isinstance(k, str) and isinstance(v, str) for k, v in encabezado.get("metadata", {}).items())
     assert len(cuerpo.splitlines()) <= 500
 
 
