@@ -208,7 +208,7 @@ Al terminar, el participante podrá:
 | 5 | Receso | — |
 | 35 | Inyección directa e indirecta, defensas y ejercicio 1 (defender el agente); permisos y *sandboxes* se vieron en `12_deep_agents` | `15_seguridad_costos_y_despliegue` |
 
-### Bloque 8 · Módulos 9 y 10: Costos, despliegue y demo final
+### Bloque 8 · Módulos 7, 9 y 10: *Agent Skills*, costos, despliegue y demo final
 
 **Notebooks:** [`12_deep_agents`](12_deep_agents.ipynb) (sección 4), [`13_agent_skills`](13_agent_skills.ipynb), [`15_seguridad_costos_y_despliegue`](15_seguridad_costos_y_despliegue.ipynb), [`16_demo_final_integradora`](16_demo_final_integradora.ipynb).
 

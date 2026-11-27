@@ -12,6 +12,7 @@ import importlib.util
 import os
 import re
 import string
+import sys
 
 import pytest
 import yaml
@@ -139,6 +140,7 @@ def test_programa_calcular_excedentes():
     ruta = os.path.join(DATA, "skills", "comprobar-gastos-de-viaje", "scripts", "calcular_excedentes.py")
     especificacion = importlib.util.spec_from_file_location("calcular_excedentes", ruta)
     programa = importlib.util.module_from_spec(especificacion)
+    sys.dont_write_bytecode = True   # no deja __pycache__ dentro de la carpeta de la skill
     especificacion.loader.exec_module(programa)
     resultado = programa.calcular_excedentes(
         [{"concepto": "hospedaje", "monto": 5000, "dias": 2},
