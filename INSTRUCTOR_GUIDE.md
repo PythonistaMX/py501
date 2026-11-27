@@ -220,14 +220,14 @@ Al terminar, el participante podrá:
 1. Estimar el costo por conversación y proponer cambios de diseño que lo reduzcan.
 2. Servir el agente con `langgraph dev` y elegir entre *LangSmith Deployment*, contenedor propio o *runtimes* de nube.
 3. Aplicar la lista de verificación de 20 puntos a su propio agente.
-4. Dar instrucciones permanentes con `AGENTS.md` y *skills*, y revisar las de terceros antes de activarlas.
+4. Dar instrucciones permanentes con `AGENTS.md` y revisar las de terceros antes de activarlas.
 5. Escribir y validar *skills* con el formato *Agent Skills*, explicar la revelación progresiva e implementarla a mano y con `SkillsMiddleware`.
 
 **Agenda (120 min):**
 
 | Min | Actividad | Notebook |
 |---|---|---|
-| 10 | Instrucciones permanentes (`AGENTS.md`), parámetros `memory` y `skills`, y permisos de archivos (sección 4; la demostración de *skills* se ve en `13`) | `12_deep_agents` |
+| 10 | Instrucciones permanentes (`AGENTS.md`), parámetro `memory` y permisos de archivos (sección 4) | `12_deep_agents` |
 | 10 | El formato *Agent Skills*: estructura, encabezado, revelación progresiva y validación (secciones 1 y 2) | `13_agent_skills` |
 | 10 | Revelación progresiva hecha a mano con modelo falso (sección 3) | `13_agent_skills` |
 | 10 | `SkillsMiddleware`: herramientas reveladas, *skills* fijadas y demostración con *Gemini* (sección 4) | `13_agent_skills` |
@@ -241,7 +241,7 @@ Al terminar, el participante podrá:
 | 10 | Demo: el grafo completo e interrupción anidada | `16_demo_final_integradora` |
 | 5 | Preguntas y cierre | — |
 
-Los 35 minutos de `13_agent_skills` salen de la sección 4 de `12_deep_agents` (10: su demostración de *skills* se sustituye por la de `13`), del despliegue (5), del grafo de la demo (5), de las preguntas finales (5) y de la regresión al cambiar de modelo (10), que queda como lectura de `16_demo_final_integradora` porque el método ya se practicó en `14_evaluacion_y_observabilidad`. Esta distribución está pendiente de aprobación.
+Los 35 minutos de `13_agent_skills` salen de la sección 4 de `12_deep_agents` (10: sus *skills* y sus retos pasaron a `13`), del despliegue (5), del grafo de la demo (5), de las preguntas finales (5) y de la regresión al cambiar de modelo (10), que queda como lectura de `16_demo_final_integradora` porque el método ya se practicó en `14_evaluacion_y_observabilidad`. Esta distribución está pendiente de aprobación.
 
 ## Resultados de aprendizaje por módulo
 

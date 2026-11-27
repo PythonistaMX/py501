@@ -72,7 +72,7 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 | 4. MCP | Clientes y servidores MCP, riesgos, comunicación entre agentes (A2A) | «*Model Context Protocol* (MCP) y comunicación entre agentes» |
 | 5. *Middleware* | Aprobación humana, datos personales, límites, *middleware* propio | «*Middleware*: controlar el ciclo del agente» |
 | 6. *LangGraph* | Estado, reductores, *checkpointers*, interrupciones, ejecución durable, supervisor y especialistas | «*LangGraph*: estado, grafos y ejecución durable»<br>«Patrones multiagente: supervisor, traspaso y comparación» |
-| 7. Memoria y *Deep Agents* | Memoria de corto y largo plazo, *store*, planificación, archivos, subagentes, *harness*, permisos y *sandboxes*, `AGENTS.md` y *skills*; formato *Agent Skills* (`SKILL.md`), validación, revelación progresiva propia y con `SkillsMiddleware` | «Memoria de corto y largo plazo»<br>«*Deep Agents*: planificación, archivos y subagentes»<br>«*Agent Skills*: procedimientos que el agente carga bajo demanda» |
+| 7. Memoria y *Deep Agents* | Memoria de corto y largo plazo, *store*, planificación, archivos, subagentes, *harness*, permisos y *sandboxes*, `AGENTS.md`; formato *Agent Skills* (`SKILL.md`), validación, revelación progresiva propia y con `SkillsMiddleware` | «Memoria de corto y largo plazo»<br>«*Deep Agents*: planificación, archivos y subagentes»<br>«*Agent Skills*: procedimientos que el agente carga bajo demanda» |
 | 8. Evaluación y observabilidad | Conjuntos de prueba, respuesta y trayectoria, LLM como juez, experimentos en *LangSmith* | «Evaluación y observabilidad de agentes» |
 | 9. Seguridad, costos y despliegue | Inyección directa e indirecta, costo por conversación, despliegue como servicio, lista de verificación | «Seguridad, costos y despliegue» |
 | 10. Demo final | El sistema completo integrado | «Demo final: el asistente de soporte de punta a punta» |
@@ -130,7 +130,7 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 
 #### 🔹 Módulo 7: Memoria y *Deep Agents*
 * `11` - Memoria de corto y largo plazo; *store* por usuario con `ToolRuntime`; olvidar; memoria semántica.
-* `12` - `create_deep_agent`: lista de tareas, sistema de archivos virtual y subagentes; cuándo usar cada nivel de abstracción; qué es un *harness*; `execute` y *sandboxes*; instrucciones con `AGENTS.md` y *skills* con revelación progresiva; riesgo de *skills* de terceros y permisos de archivos.
+* `12` - `create_deep_agent`: lista de tareas, sistema de archivos virtual y subagentes; cuándo usar cada nivel de abstracción; qué es un *harness*; `execute` y *sandboxes*; instrucciones permanentes con `AGENTS.md`; riesgo de instrucciones de terceros y permisos de archivos.
 * `13` - *Agent Skills*: el formato abierto `SKILL.md` y su encabezado; validación contra la especificación; revelación progresiva hecha a mano con `@wrap_model_call` y herramientas de activación; `SkillsMiddleware` y `FilesystemMiddleware` de `deepagents` con `create_agent`; herramientas reveladas con `include_tools`; *skills* fijadas con `pinned_skills`; riesgos y descripciones que se evalúan.
 
 #### 🔹 Módulo 8: Evaluación y observabilidad
@@ -146,8 +146,8 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 
 #### 📁 Datos y servicios
 * `data/politicas/` - Políticas internas de *Andina Logística* (empresa ficticia): vacaciones, equipo de cómputo y gastos de viaje.
-* `data/agente/` - `AGENTS.md` y la *skill* `revisar-politica` de «*Deep Agents*: planificación, archivos y subagentes».
-* `data/skills/` - Biblioteca de *skills* de *Agent Skills*: procedimientos que el agente carga bajo demanda: `comprobar-gastos-de-viaje` (con referencias, plantilla y programa) y `redactar-ticket-de-soporte`.
+* `data/agente/` - `AGENTS.md` de «*Deep Agents*: planificación, archivos y subagentes».
+* `data/skills/` - Biblioteca de *skills* de «*Agent Skills*: procedimientos que el agente carga bajo demanda»: `comprobar-gastos-de-viaje` (con referencias, plantilla y programa) y `redactar-ticket-de-soporte`.
 * `tests/` - Pruebas sin claves de API de las *skills* (`python -m pytest -q tests`); el *workflow* las ejecuta siempre.
 * `mcp_servers/tickets_server.py` - Servidor MCP simulado de tickets (transporte `stdio`); guarda los tickets en `data/tickets.db`.
 

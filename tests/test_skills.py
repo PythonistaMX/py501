@@ -25,7 +25,7 @@ from langchain_core.messages import AIMessage
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(RAIZ, "data")
-BIBLIOTECAS = [os.path.join(DATA, "skills"), os.path.join(DATA, "agente", "skills")]
+BIBLIOTECAS = [os.path.join(DATA, "skills")]
 SKILLS = sorted(os.path.join(b, n) for b in BIBLIOTECAS for n in os.listdir(b)
                 if os.path.isfile(os.path.join(b, n, "SKILL.md")))
 CAMPOS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
@@ -42,7 +42,7 @@ def separar(carpeta):
 
 def test_hay_skills():
     nombres = {os.path.basename(s) for s in SKILLS}
-    assert {"comprobar-gastos-de-viaje", "redactar-ticket-de-soporte", "revisar-politica"} <= nombres
+    assert {"comprobar-gastos-de-viaje", "redactar-ticket-de-soporte"} <= nombres
 
 
 @pytest.mark.parametrize("carpeta", SKILLS, ids=os.path.basename)
