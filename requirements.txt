@@ -3,7 +3,7 @@
 # Núcleo
 langchain==1.4.9
 langchain-core==1.7.6
-langgraph==1.2.20
+langgraph==1.2.24
 langgraph-checkpoint-sqlite==3.1.3
 langsmith==0.14.17
 langchain-text-splitters==1.1.3
