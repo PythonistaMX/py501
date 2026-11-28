@@ -16,7 +16,7 @@ langchain-anthropic==1.7.10
 langchain-mcp-adapters==0.3.2
 mcp==1.30.0
 # Despliegue local (langgraph dev) para la sección 3 de 15_seguridad_costos_y_despliegue
-langgraph-cli[inmem]==0.4.42
+langgraph-cli[inmem]==0.4.43
 # Deep Agents (antes de la 1.0: puede romper compatibilidad entre versiones menores)
 deepagents==0.7.34
 # Encabezados YAML de SKILL.md (se importa directamente en el notebook 13)
