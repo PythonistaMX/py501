@@ -155,7 +155,7 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 
 ## 🛠️ Instalación y Uso
 
-¡Olvídate de configurar entornos locales! Este repositorio está configurado para **GitHub Codespaces**.
+¡Olvídate de configurar entornos locales complejos! Este repositorio está configurado para **GitHub Codespaces** y para [contenedores de desarrollo](https://containers.dev/) de *Visual Studio Code*. No se usa una máquina virtual.
 
 ### 1. Claves de API
 
@@ -187,6 +187,8 @@ El entorno se iniciará automáticamente con:
 La primera vez tarda unos minutos porque instala las librerías. Si creaste los secretos con el *Codespace* ya abierto, detenlo y vuelve a abrirlo para que se carguen. Después abre `00_claves_de_api_y_secretos.ipynb`, ejecuta su sección 6 para verificar las claves, y continúa con `01_bienvenida_y_entorno.ipynb`, elige el kernel **Python 3.12** (`/usr/local/bin/python`) en **Select Kernel** y ejecuta las celdas en orden con `Shift + Enter`.
 
 > 💡 Cada ejecución llama a *Gemini* y consume la cuota de tu `GOOGLE_API_KEY`; el nivel gratuito tiene límites por minuto y por día. Codespaces se detiene solo tras un rato de inactividad; para no gastar tus horas gratuitas, detenlo al terminar: **github.com/codespaces** → `…` → **Stop codespace**.
+
+También puedes abrir el repositorio en *VS Code* y elegir **Reopen in Container**. *Jupyter* corre dentro del contenedor.
 
 ### Ejecución Local (Opcional)
 Si prefieres trabajar en tu máquina:
