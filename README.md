@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.15-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Codespaces](https://img.shields.io/badge/GitHub-Codespaces-brightgreen?style=for-the-badge&logo=github&logoColor=white)](https://codespaces.new/PythonistaMX/py501)
 [![License](https://img.shields.io/badge/License-CC--BY%204.0-blue.svg?style=for-the-badge)](LICENSE)
-[![LangChain](https://img.shields.io/badge/Agentes-LangChain%201.4-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://docs.langchain.com/)
+[![LangChain](https://img.shields.io/badge/Agentes-LangChain%201.5-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://docs.langchain.com/)
 [![LangGraph](https://img.shields.io/badge/Runtime-LangGraph-1C3C3C?style=for-the-badge)](https://docs.langchain.com/oss/python/langgraph/overview)
 [![Gemini](https://img.shields.io/badge/Modelo-Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 
@@ -182,7 +182,7 @@ El entorno se iniciará automáticamente con:
 * Extensiones de *Python* y *Jupyter* para VS Code
 * Todas las bibliotecas del taller con versiones fijadas en `requirements.txt`: *LangChain*, *LangGraph*, *LangSmith*, integraciones de *Gemini*, *OpenAI* y *Anthropic*, adaptadores de MCP y *Deep Agents*.
 
-> ⚠️ **ADVERTENCIA: el ecosistema cambia rápido.** El taller usa *LangChain* 1.4 y *LangGraph* 1.2. Los tutoriales anteriores a la versión 1.0 usan `AgentExecutor`, `initialize_agent` o `create_react_agent`, que hoy son código heredado. `deepagents` aún no llega a la versión 1.0 y puede romper compatibilidad entre versiones menores. No actualices `requirements.txt` durante el taller.
+> ⚠️ **ADVERTENCIA: el ecosistema cambia rápido.** El taller usa *LangChain* 1.5 y *LangGraph* 1.2. Los tutoriales anteriores a la versión 1.0 usan `AgentExecutor`, `initialize_agent` o `create_react_agent`, que hoy son código heredado. `deepagents` aún no llega a la versión 1.0 y puede romper compatibilidad entre versiones menores. No actualices `requirements.txt` durante el taller.
 
 La primera vez tarda unos minutos porque instala las librerías. Si creaste los secretos con el *Codespace* ya abierto, detenlo y vuelve a abrirlo para que se carguen. Después abre `00_claves_de_api_y_secretos.ipynb`, ejecuta su sección 6 para verificar las claves, y continúa con `01_bienvenida_y_entorno.ipynb`, elige el kernel **Python 3.15** (`/usr/local/bin/python`) en **Select Kernel** y ejecuta las celdas en orden con `Shift + Enter`.
 
