@@ -30,10 +30,12 @@ Py501 abre la serie de IA Generativa, Agentes y AIOps:
 | :--- | :--- | :--- |
 | **Py501** | Aplicaciones Agénticas con LangChain | ✅ Este taller |
 | Py511 | RAG avanzado | Próximamente |
-| Py521 | [IA Generativa en Entornos Locales](https://github.com/PythonistaMX/py521) | Próximamente |
+| Py521 | [IA Generativa en Entornos Locales](https://github.com/PythonistaMX/py521) | Disponible; no requiere Py501 |
 | Py531 | Evaluación y xAI | Próximamente |
 | Py541 | AIOps | Próximamente |
 | Py551 | Análisis de Redes | Próximamente |
+
+> **Nota:** Py521 no requiere Py501. Está dirigido a personas que no programan y explica por su cuenta lo que usa de *LangChain*, incluidas las cadenas con LCEL. Se puede tomar antes, después o sin Py501.
 
 ---
 
