@@ -1,4 +1,4 @@
-# Entorno del taller py501 "Aplicaciones Agénticas con LangChain" (Python 3.12)
+# Entorno del taller py501 "Aplicaciones Agénticas con LangChain" (Python 3.14)
 # Versiones fijadas: el ecosistema cambia rápido; no actualizar durante una edición del taller.
 # Núcleo
 langchain==1.5.2
