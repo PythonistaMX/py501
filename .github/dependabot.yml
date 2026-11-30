@@ -1,4 +1,7 @@
 # Actualiza Actions fijadas por SHA y pines de pip, con menos ruido.
+# Dependabot actualiza requirements.txt. Tras fusionar un PR de pines,
+# hay que regenerar el lock:
+#   uv pip compile requirements.txt --generate-hashes --python-version 3.14 -o requirements.lock.txt
 version: 2
 updates:
   - package-ecosystem: pip
@@ -17,6 +20,7 @@ updates:
           - "langgraph*"
           - "langsmith"
           - "deepagents"
+          - "google-genai"
       pip-minor-patch:
         patterns:
           - "*"
@@ -25,6 +29,7 @@ updates:
           - "langgraph*"
           - "langsmith"
           - "deepagents"
+          - "google-genai"
         update-types:
           - "minor"
           - "patch"
