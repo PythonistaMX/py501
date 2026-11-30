@@ -95,12 +95,12 @@ jobs:
           asyncio.run(main())
           PY
 
-      # T4: ejecuta los notebooks que ya pasan con un modelo falso, inyectado
-      # en memoria (no se toca el texto del alumno). Cubre el 13 y su solución
-      # y los demás de la lista de tests/ejecutar_con_modelo_falso.py.
-      # La matriz 3.13/3.14/3.15 queda cubierta aquí, sin gastar cuota de Gemini
-      # (I6 del Experto en IA). Los notebooks 03, 06, 08, 09 y 16 se excluyen
-      # porque el falso no reproduce salida estructurada ni interrupciones.
+      # T4: ejecuta los notebooks de la lista de
+      # tests/ejecutar_con_modelo_falso.py con un modelo falso inyectado
+      # en memoria (no se toca el texto del alumno). La matriz 3.13/3.14/3.15
+      # queda cubierta aquí, sin gastar cuota de Gemini (I6 del Experto en IA).
+      # Esa lista documenta qué notebooks se excluyen y por qué (límites del
+      # modelo falso, o ejercicios del alumno que deben fallar hasta completarlos).
       - name: Execute notebooks with a fake LLM
         env:
           PY501_FAKE_LLM: "1"
