@@ -33,18 +33,17 @@ from nbclient import NotebookClient
 #   08 y su solución — el falso no dispara la aprobación humana (__interrupt__).
 #   09 y su solución — salida estructurada (.tipo) e historial del grafo.
 #   16 (no tiene solución) — salida estructurada (.tipo), igual que el 09.
-#   04, 11 y 13 del alumno (no las soluciones) — Experto docente añadió
-#     esqueletos con huecos y celdas de autocomprobación (I2 e I3). Esas
-#     celdas deben fallar hasta que el alumno complete el ejercicio; la
-#     CI no las ejecuta. Las soluciones de esos tres sí entran en la lista.
 NOTEBOOKS_CON_MODELO_FALSO = [
     "00_claves_de_api_y_secretos.ipynb",
     "01_bienvenida_y_entorno.ipynb",
     "02_que_es_un_agente.ipynb",
+    "04_primer_agente_con_create_agent.ipynb",
     "05_herramientas_y_contexto.ipynb",
     "07_mcp.ipynb",
     "10_patrones_multiagente.ipynb",
+    "11_memoria_de_largo_plazo.ipynb",
     "12_deep_agents.ipynb",
+    "13_agent_skills.ipynb",
     "14_evaluacion_y_observabilidad.ipynb",
     "15_seguridad_costos_y_despliegue.ipynb",
     "soluciones/02_que_es_un_agente_soluciones.ipynb",

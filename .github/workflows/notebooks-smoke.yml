@@ -100,7 +100,7 @@ jobs:
       # en memoria (no se toca el texto del alumno). La matriz 3.13/3.14/3.15
       # queda cubierta aquí, sin gastar cuota de Gemini (I6 del Experto en IA).
       # Esa lista documenta qué notebooks se excluyen y por qué (límites del
-      # modelo falso, o ejercicios del alumno que deben fallar hasta completarlos).
+      # modelo falso).
       - name: Execute notebooks with a fake LLM
         env:
           PY501_FAKE_LLM: "1"
