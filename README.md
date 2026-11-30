@@ -216,12 +216,15 @@ En local, la celda de preparación de cada *notebook* carga `.env` automáticame
 
 ### Nota técnica: `langgraph-api` y la versión del SDK de MCP
 
-* `langgraph-cli[inmem]==0.4.44` (sección 3 de `15_seguridad_costos_y_despliegue.ipynb`, servidor local con `langgraph dev`) instala como dependencia transitiva `langgraph-api` 0.17.8. Esa versión ya no tiene soporte: al iniciar, el servidor avisa «langgraph-api 0.17.8 is End of Life. No bug fixes or security updates will be provided».
-* No se puede actualizar dentro de este mismo entorno. `langgraph-api` 0.18 y posteriores exigen `mcp>=2.3.0,<3`, mientras que `langchain-mcp-adapters==0.3.2`, su versión más reciente, exige `mcp>=1.24.0,<2.0.0`. Por eso `requirements.txt` fija `mcp==1.30.0`.
-* El riesgo se limita al servidor de desarrollo local de la sección 3 de `15`: no se expone a internet y no se usa en el resto del taller.
-* Salida propuesta, todavía no aplicada:
-  * Sacar `langgraph-cli[inmem]` de `requirements.txt` y ejecutarlo como herramienta aislada solo en esa sección, por ejemplo con `uvx --from "langgraph-cli[inmem]==0.4.44" langgraph dev --no-browser`, o con un archivo aparte (`requirements-despliegue.txt`) en otro entorno virtual. Así el entorno del taller queda libre del conflicto con `mcp`, y el servidor local puede usar una versión de `langgraph-api` con soporte.
-  * Más adelante, cuando `langchain.mcp.MCPAdapter` (beta, basado en el SDK v2 de MCP) adapte también *resources* y *prompts*, migrar `07_mcp.ipynb` a ese adaptador y quitar la restricción `mcp<2`.
+Esta nota es para quien mantiene el taller; no cambia nada de lo que hace el alumno.
+
+* **Qué pasa.** La sección 3 de `15_seguridad_costos_y_despliegue.ipynb` levanta un servidor local con `langgraph dev`, que viene en el paquete `langgraph-cli[inmem]==0.4.44`. Ese paquete instala a su vez `langgraph-api` 0.17.8. A un paquete que llega así, porque otro lo necesita y no porque se pida en `requirements.txt`, se le llama dependencia transitiva.
+* **Por qué es un riesgo.** `langgraph-api` 0.17.8 ya no tiene soporte (*End of Life*): sus autores ya no publican correcciones de errores ni de seguridad para esa versión. El propio servidor lo avisa al iniciar: «langgraph-api 0.17.8 is End of Life. No bug fixes or security updates will be provided».
+* **Por qué no se actualiza.** Las versiones nuevas de `langgraph-api` (0.18 y posteriores) exigen la versión 2 del SDK de MCP (la biblioteca oficial de *Python* del protocolo MCP, el paquete `mcp`): `mcp>=2.3.0,<3`. En cambio, `langchain-mcp-adapters==0.3.2`, que es su versión más reciente y la que usa `07_mcp.ipynb`, solo funciona con la versión 1: `mcp>=1.24.0,<2.0.0`. Las dos exigencias no se pueden cumplir en el mismo entorno, así que `requirements.txt` fija `mcp==1.30.0` y `langgraph-api` se queda en 0.17.8.
+* **Qué tan grave es.** El riesgo se limita a ese servidor de desarrollo de la sección 3 de `15`: escucha solo en la propia máquina (`127.0.0.1`), no se expone a internet y no se usa en el resto del taller.
+* **Salida propuesta, todavía no aplicada:**
+  * Sacar `langgraph-cli[inmem]` de `requirements.txt` y usarlo solo en esa sección, en un entorno aparte. Por ejemplo, `uvx --from "langgraph-cli[inmem]==0.4.44" langgraph dev --no-browser` (`uvx` ejecuta una herramienta en un entorno temporal propio, sin instalarla en el entorno del taller), o un archivo `requirements-despliegue.txt` con su propio entorno virtual. Así el entorno del taller deja de tener el conflicto con `mcp`, y el servidor local puede usar una versión de `langgraph-api` con soporte.
+  * Más adelante, cuando `langchain.mcp.MCPAdapter` (todavía en beta, es decir, en prueba, y basado en la versión 2 del SDK) adapte también los *resources* (datos que un servidor MCP ofrece para leer) y los *prompts* (plantillas de mensajes que ofrece el servidor), migrar `07_mcp.ipynb` a ese adaptador y quitar la restricción `mcp<2`.
 
 ---
 
