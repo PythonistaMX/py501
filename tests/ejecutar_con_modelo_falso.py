@@ -112,11 +112,17 @@ def ejecutar(ruta: str) -> None:
         if cell.cell_type == "code" and "MODELO = os.environ.get" in fuente:
             nb.cells.insert(i + 1, nbformat.v4.new_code_cell(INJECT))
             break
+    # allow_errors=False detiene el cuaderno ante el primer error, salvo
+    # en celdas con la etiqueta raises-exception (nbclient 0.11 lo respeta
+    # si force_raise_errors permanece en False). Esa etiqueta la usará
+    # Experto docente en las autocomprobaciones de ejercicios del alumno,
+    # que deben fallar hasta que el alumno complete el código.
     NotebookClient(
         nb,
         timeout=300,
         kernel_name="python3",
         allow_errors=False,
+        force_raise_errors=False,
         resources={"metadata": {"path": os.path.dirname(os.path.abspath(ruta)) or "."}},
     ).execute()
     print("[OK]", ruta)
