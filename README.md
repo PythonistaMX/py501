@@ -15,7 +15,7 @@ Este repositorio contiene el material del taller **Py501 · Aplicaciones Agénti
 
 ### Prerequisitos recomendados
 
-Este taller asume *Python* intermedio: funciones, clases, tipos, `async`/`await` y consumo de APIs. Si necesitas construir esa base primero:
+Este taller asume *Python* intermedio: funciones, clases (incluidas las `dataclass`), anotaciones de tipos, diccionarios y consumo de APIs, además de saber ejecutar celdas en *Jupyter* y tener una cuenta de *GitHub*. La programación asíncrona (`async`/`await`) se explica en el taller cuando se necesita, en «*Model Context Protocol* (MCP) y comunicación entre agentes». Si necesitas construir esa base primero:
 
 | Curso | Título | Repositorio |
 | :--- | :--- | :--- |
@@ -113,7 +113,7 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 * `02` - Qué es un agente; el ciclo de razonar, actuar y observar construido a mano; niveles de autonomía; patrones (ReAct, planificar y ejecutar, reflexión, supervisor y trabajadores); modos de falla.
 
 #### 🔹 Módulo 2: El ecosistema *LangChain* v1
-* `03` - Mapa de paquetes; `init_chat_model` con `"proveedor:modelo"`; `content_blocks` y `usage_metadata`; comparación de modelos; salida estructurada con *Pydantic*; procesamiento en lote.
+* `03` - Mapa de paquetes; `init_chat_model` con `"proveedor:modelo"`; `content_blocks` y `usage_metadata`; comparación de modelos; cadenas con LCEL (plantillas, analizadores e interfaz `Runnable`); salida estructurada con *Pydantic*; procesamiento en lote.
 * `04` - Laboratorio: herramientas con `@tool`, `create_agent`, el grafo que genera, `response_format`, *streaming* y trazas en *LangSmith*.
 
 #### 🔹 Módulo 3: Herramientas, contexto y RAG
