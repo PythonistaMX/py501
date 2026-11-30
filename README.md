@@ -1,9 +1,9 @@
 # Aplicaciones Agénticas con LangChain (Py501)
 
-[![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.14-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Codespaces](https://img.shields.io/badge/GitHub-Codespaces-brightgreen?style=for-the-badge&logo=github&logoColor=white)](https://codespaces.new/PythonistaMX/py501)
 [![License](https://img.shields.io/badge/License-CC--BY%204.0-blue.svg?style=for-the-badge)](LICENSE)
-[![LangChain](https://img.shields.io/badge/Agentes-LangChain%201.4-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://docs.langchain.com/)
+[![LangChain](https://img.shields.io/badge/Agentes-LangChain%201.5-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://docs.langchain.com/)
 [![LangGraph](https://img.shields.io/badge/Runtime-LangGraph-1C3C3C?style=for-the-badge)](https://docs.langchain.com/oss/python/langgraph/overview)
 [![Gemini](https://img.shields.io/badge/Modelo-Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 
@@ -15,7 +15,7 @@ Este repositorio contiene el material del taller **Py501 · Aplicaciones Agénti
 
 ### Prerequisitos recomendados
 
-Este taller asume *Python* intermedio: funciones, clases, tipos, `async`/`await` y consumo de APIs. Si necesitas construir esa base primero:
+Este taller asume *Python* intermedio: funciones, clases (incluidas las `dataclass`), anotaciones de tipos, diccionarios y consumo de APIs, además de saber ejecutar celdas en *Jupyter* y tener una cuenta de *GitHub*. La programación asíncrona (`async`/`await`) se explica en el taller cuando se necesita, en «*Model Context Protocol* (MCP) y comunicación entre agentes». Si necesitas construir esa base primero:
 
 | Curso | Título | Repositorio |
 | :--- | :--- | :--- |
@@ -30,10 +30,12 @@ Py501 abre la serie de IA Generativa, Agentes y AIOps:
 | :--- | :--- | :--- |
 | **Py501** | Aplicaciones Agénticas con LangChain | ✅ Este taller |
 | Py511 | RAG avanzado | Próximamente |
-| Py521 | [IA Generativa en Entornos Locales](https://github.com/PythonistaMX/py521) | Próximamente |
+| Py521 | [IA Generativa en Entornos Locales](https://github.com/PythonistaMX/py521) | Disponible; no requiere Py501 |
 | Py531 | Evaluación y xAI | Próximamente |
 | Py541 | AIOps | Próximamente |
 | Py551 | Análisis de Redes | Próximamente |
+
+> **Nota:** Py521 no requiere Py501. Está dirigido a personas que no programan y explica por su cuenta lo que usa de *LangChain*, incluidas las cadenas con LCEL. Se puede tomar antes, después o sin Py501.
 
 ---
 
@@ -111,7 +113,7 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 * `02` - Qué es un agente; el ciclo de razonar, actuar y observar construido a mano; niveles de autonomía; patrones (ReAct, planificar y ejecutar, reflexión, supervisor y trabajadores); modos de falla.
 
 #### 🔹 Módulo 2: El ecosistema *LangChain* v1
-* `03` - Mapa de paquetes; `init_chat_model` con `"proveedor:modelo"`; `content_blocks` y `usage_metadata`; comparación de modelos; salida estructurada con *Pydantic*; procesamiento en lote.
+* `03` - Mapa de paquetes; `init_chat_model` con `"proveedor:modelo"`; `content_blocks` y `usage_metadata`; comparación de modelos; cadenas con LCEL (plantillas, analizadores e interfaz `Runnable`); salida estructurada con *Pydantic*; procesamiento en lote.
 * `04` - Laboratorio: herramientas con `@tool`, `create_agent`, el grafo que genera, `response_format`, *streaming* y trazas en *LangSmith*.
 
 #### 🔹 Módulo 3: Herramientas, contexto y RAG
@@ -178,13 +180,13 @@ En resumen: GitHub → **Settings → Codespaces → Codespaces secrets → New 
 3. Haz clic en **"Create codespace on main"**.
 
 El entorno se iniciará automáticamente con:
-* *Python* 3.12
+* *Python* 3.14
 * Extensiones de *Python* y *Jupyter* para VS Code
 * Todas las bibliotecas del taller con versiones fijadas en `requirements.txt`: *LangChain*, *LangGraph*, *LangSmith*, integraciones de *Gemini*, *OpenAI* y *Anthropic*, adaptadores de MCP y *Deep Agents*.
 
-> ⚠️ **ADVERTENCIA: el ecosistema cambia rápido.** El taller usa *LangChain* 1.4 y *LangGraph* 1.2. Los tutoriales anteriores a la versión 1.0 usan `AgentExecutor`, `initialize_agent` o `create_react_agent`, que hoy son código heredado. `deepagents` aún no llega a la versión 1.0 y puede romper compatibilidad entre versiones menores. No actualices `requirements.txt` durante el taller.
+> ⚠️ **ADVERTENCIA: el ecosistema cambia rápido.** El taller usa *LangChain* 1.5 y *LangGraph* 1.2. Los tutoriales anteriores a la versión 1.0 usan `AgentExecutor`, `initialize_agent` o `create_react_agent`, que hoy son código heredado. `deepagents` aún no llega a la versión 1.0 y puede romper compatibilidad entre versiones menores. No actualices `requirements.txt` durante el taller.
 
-La primera vez tarda unos minutos porque instala las librerías. Si creaste los secretos con el *Codespace* ya abierto, detenlo y vuelve a abrirlo para que se carguen. Después abre `00_claves_de_api_y_secretos.ipynb`, ejecuta su sección 6 para verificar las claves, y continúa con `01_bienvenida_y_entorno.ipynb`, elige el kernel **Python 3.12** (`/usr/local/bin/python`) en **Select Kernel** y ejecuta las celdas en orden con `Shift + Enter`.
+La primera vez tarda unos minutos porque instala las librerías. Si creaste los secretos con el *Codespace* ya abierto, detenlo y vuelve a abrirlo para que se carguen. Después abre `00_claves_de_api_y_secretos.ipynb`, ejecuta su sección 6 para verificar las claves, y continúa con `01_bienvenida_y_entorno.ipynb`, elige el kernel **Python 3.14** (`/usr/local/bin/python`) en **Select Kernel** y ejecuta las celdas en orden con `Shift + Enter`.
 
 > 💡 Cada ejecución llama a *Gemini* y consume la cuota de tu `GOOGLE_API_KEY`; el nivel gratuito tiene límites por minuto y por día. Codespaces se detiene solo tras un rato de inactividad; para no gastar tus horas gratuitas, detenlo al terminar: **github.com/codespaces** → `…` → **Stop codespace**.
 
@@ -198,7 +200,7 @@ Si prefieres trabajar en tu máquina:
 git clone https://github.com/PythonistaMX/py501.git
 cd py501
 
-# Crear entorno virtual (Python 3.12)
+# Crear entorno virtual (Python 3.14)
 python -m venv venv
 source venv/bin/activate  # En Windows: venv\Scripts\activate
 
@@ -213,6 +215,18 @@ jupyter lab
 ```
 
 En local, la celda de preparación de cada *notebook* carga `.env` automáticamente.
+
+### Nota técnica: `langgraph-api` y la versión del SDK de MCP
+
+Esta nota es para quien mantiene el taller; no cambia nada de lo que hace el alumno.
+
+* **Qué pasa.** La sección 3 de `15_seguridad_costos_y_despliegue.ipynb` levanta un servidor local con `langgraph dev`, que viene en el paquete `langgraph-cli[inmem]==0.4.44`. Ese paquete instala a su vez `langgraph-api` 0.17.8. A un paquete que llega así, porque otro lo necesita y no porque se pida en `requirements.txt`, se le llama dependencia transitiva.
+* **Por qué es un riesgo.** `langgraph-api` 0.17.8 ya no tiene soporte (*End of Life*): sus autores ya no publican correcciones de errores ni de seguridad para esa versión. El propio servidor lo avisa al iniciar: «langgraph-api 0.17.8 is End of Life. No bug fixes or security updates will be provided».
+* **Por qué no se actualiza.** Las versiones nuevas de `langgraph-api` (0.18 y posteriores) exigen la versión 2 del SDK de MCP (la biblioteca oficial de *Python* del protocolo MCP, el paquete `mcp`): `mcp>=2.3.0,<3`. En cambio, `langchain-mcp-adapters==0.3.2`, que es su versión más reciente y la que usa `07_mcp.ipynb`, solo funciona con la versión 1: `mcp>=1.24.0,<2.0.0`. Las dos exigencias no se pueden cumplir en el mismo entorno, así que `requirements.txt` fija `mcp==1.30.0` y `langgraph-api` se queda en 0.17.8.
+* **Qué tan grave es.** El riesgo se limita a ese servidor de desarrollo de la sección 3 de `15`: escucha solo en la propia máquina (`127.0.0.1`), no se expone a internet y no se usa en el resto del taller.
+* **Salida propuesta, todavía no aplicada:**
+  * Sacar `langgraph-cli[inmem]` de `requirements.txt` y usarlo solo en esa sección, en un entorno aparte. Por ejemplo, `uvx --from "langgraph-cli[inmem]==0.4.44" langgraph dev --no-browser` (`uvx` ejecuta una herramienta en un entorno temporal propio, sin instalarla en el entorno del taller), o un archivo `requirements-despliegue.txt` con su propio entorno virtual. Así el entorno del taller deja de tener el conflicto con `mcp`, y el servidor local puede usar una versión de `langgraph-api` con soporte.
+  * Más adelante, cuando `langchain.mcp.MCPAdapter` (todavía en beta, es decir, en prueba, y basado en la versión 2 del SDK) adapte también los *resources* (datos que un servidor MCP ofrece para leer) y los *prompts* (plantillas de mensajes que ofrece el servidor), migrar `07_mcp.ipynb` a ese adaptador y quitar la restricción `mcp<2`.
 
 ---
 
@@ -247,4 +261,4 @@ Para más información, visita: https://creativecommons.org/licenses/by/4.0/
 
 Véase el archivo [LICENSE](LICENSE) para los términos completos.
 
-&copy; José Luis Chiquete Valdivieso. 2017-2027.
+&copy; Pythonista® 2017-2027.
