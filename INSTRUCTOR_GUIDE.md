@@ -22,6 +22,8 @@ Los ejercicios que no alcancen a resolverse en clase quedan como práctica; los 
 
 **Notebooks:** [`00_claves_de_api_y_secretos`](00_claves_de_api_y_secretos.ipynb), [`01_bienvenida_y_entorno`](01_bienvenida_y_entorno.ipynb), [`02_que_es_un_agente`](02_que_es_un_agente.ipynb), [`03_ecosistema_langchain_v1`](03_ecosistema_langchain_v1.ipynb).
 
+**Anexo opcional:** [`03a_agente_local_con_ollama`](03a_agente_local_con_ollama.ipynb) no forma parte de la agenda de ningún bloque. Se recomienda como lectura o práctica para quien quiera ejecutar el ciclo del agente con un modelo local (*Ollama*, sin claves). Su entorno es `requirements-ollama.txt` (aparte de `requirements.txt`); necesita *Ollama* instalado y `qwen3:1.7b` descargado. Antes de cada edición, repetir sus celdas con el equipo del aula: los tiempos y los fallos de la sección 5 dependen del hardware.
+
 **Descripción:** En este bloque se crearán las claves de API como secretos de *Codespaces*, se verificará el entorno, se construirá a mano el ciclo de un agente, se recorrerá el ecosistema *LangChain* 1.x y se armará la primera cadena con LCEL (*LangChain Expression Language*).
 
 **Objetivo:** Entender qué es un agente **construyendo su ciclo a mano** y decidir cuándo conviene usarlo.

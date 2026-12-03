@@ -56,7 +56,7 @@ Un taller de **8 bloques de 2 horas** sobre *notebooks* de *Jupyter* que corren 
 
 **En este taller se usa *Gemini* de Google** como modelo por defecto (`google_genai:gemini-3.8-flash`) y para *embeddings* (`google_genai:gemini-embedding-001`). Todos los ejemplos, ejercicios y soluciones están escritos para esa configuración, y la única clave obligatoria es `GOOGLE_API_KEY`.
 
-El código **no depende de Gemini**: *LangChain* usa la misma interfaz para cualquier proveedor y basta cambiar la cadena `"proveedor:modelo"` (el *notebook* `03` lo demuestra con *OpenAI* y *Anthropic*). Usamos un solo modelo para que todo el grupo vea el mismo comportamiento y compare resultados en igualdad de condiciones. Para cambiarlo en todo el taller, define las variables de entorno `MODELO` y `EMBEDDINGS`.
+El código **no depende de Gemini**: *LangChain* usa la misma interfaz para cualquier proveedor y basta cambiar la cadena `"proveedor:modelo"` (el *notebook* `03` lo demuestra con *OpenAI* y *Anthropic*). Usamos un solo modelo para que todo el grupo vea el mismo comportamiento y compare resultados en igualdad de condiciones. Para cambiarlo en todo el taller, define las variables de entorno `MODELO` y `EMBEDDINGS`. El anexo opcional `03a` ejecuta un modelo local con *Ollama* y no usa ninguna clave.
 
 A lo largo del taller se construye un mismo sistema: el **asistente de soporte interno** de *Andina Logística*, una empresa ficticia, que consulta políticas y gestiona tickets por MCP.
 
@@ -93,6 +93,7 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 - [01_bienvenida_y_entorno.ipynb](01_bienvenida_y_entorno.ipynb)
 - [02_que_es_un_agente.ipynb](02_que_es_un_agente.ipynb)
 - [03_ecosistema_langchain_v1.ipynb](03_ecosistema_langchain_v1.ipynb)
+- [03a_agente_local_con_ollama.ipynb](03a_agente_local_con_ollama.ipynb) *(anexo opcional)*
 - [04_primer_agente_con_create_agent.ipynb](04_primer_agente_con_create_agent.ipynb)
 - [05_herramientas_y_contexto.ipynb](05_herramientas_y_contexto.ipynb)
 - [06_rag_como_herramienta.ipynb](06_rag_como_herramienta.ipynb)
@@ -114,6 +115,7 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 
 #### 🔹 Módulo 2: El ecosistema *LangChain* v1
 * `03` - Mapa de paquetes; `init_chat_model` con `"proveedor:modelo"`; `content_blocks` y `usage_metadata`; comparación de modelos; cadenas con LCEL (plantillas, analizadores e interfaz `Runnable`); salida estructurada con *Pydantic*; procesamiento en lote.
+* `03a` - Anexo opcional, **sin claves**: agente con un modelo local en *Ollama* (`ChatOllama`, `bind_tools()`, ciclo agente-herramienta), siete experimentos sobre dónde fallan los modelos pequeños, requisitos de hardware, veredicto sobre *Codespaces* y alternativas (*vLLM*, *llama.cpp*). Requiere *Ollama* en tu equipo y `pip install -r requirements-ollama.txt`.
 * `04` - Laboratorio: herramientas con `@tool`, `create_agent`, el grafo que genera, `response_format`, *streaming* y trazas en *LangSmith*.
 
 #### 🔹 Módulo 3: Herramientas, contexto y RAG
