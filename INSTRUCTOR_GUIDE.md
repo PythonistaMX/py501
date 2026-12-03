@@ -6,13 +6,13 @@ Guía operativa para impartir **Py501 · Aplicaciones Agénticas con LangChain**
 
 Los *notebooks* se numeran por tema, en orden, a lo largo de todo el taller; cada bloque abarca uno o varios, como indica la agenda de cada bloque más abajo.
 
-Cada *notebook* es independiente: tiene su propia celda de preparación (`RAIZ`, `DATA`, `POLITICAS`, `MODELO`, `EMBEDDINGS` y verificación de la clave) y, cuando necesita herramientas de un *notebook* anterior, las vuelve a definir. Los temas con ejercicios tienen su versión resuelta en `soluciones/NN_tema_soluciones.ipynb`; `00`, `01` y `16` no tienen ejercicios ni soluciones. `00_claves_de_api_y_secretos.ipynb` se resuelve en los **primeros 25 minutos del bloque 1**, guiado por el instructor; no es trabajo previo.
+Cada *notebook* es independiente: tiene su propia celda de preparación (`RAIZ`, `DATA`, `POLITICAS`, `MODELO`, `EMBEDDINGS` y verificación de la clave) y, cuando necesita herramientas de un *notebook* anterior, las vuelve a definir. Los temas con ejercicios tienen su versión resuelta en `soluciones/NN_tema_soluciones.ipynb`; `00`, `01` y `17` no tienen ejercicios ni soluciones. `00_claves_de_api_y_secretos.ipynb` se resuelve en los **primeros 25 minutos del bloque 1**, guiado por el instructor; no es trabajo previo.
 
-**Modelo del taller:** *Gemini* (`google_genai:gemini-3.8-flash` y `google_genai:gemini-embedding-001`). Antes de cada edición, el material se ensaya con esa configuración; otros proveedores solo aparecen en los ejercicios de comparación de `03` y `14`. Dilo explícitamente en el bloque 1: el código es portable, pero en clase todos usan *Gemini*.
+**Modelo del taller:** *Gemini* (`google_genai:gemini-3.8-flash` y `google_genai:gemini-embedding-001`). Antes de cada edición, el material se ensaya con esa configuración; otros proveedores solo aparecen en los ejercicios de comparación de `03` y `15`. Dilo explícitamente en el bloque 1: el código es portable, pero en clase todos usan *Gemini*.
 
 **Hilo conductor:** el asistente de soporte interno de *Andina Logística* (empresa ficticia). Las políticas están en `data/politicas/` y el servidor MCP de tickets en `mcp_servers/tickets_server.py`.
 
-**Proporción:** cerca de 60% teoría y casos de diseño, 30% laboratorios (`04`, `06`, `07`, `08`, `09`, `11`, `14`) y 10% demo final (`16`).
+**Proporción:** cerca de 60% teoría y casos de diseño, 30% laboratorios (`05`, `07`, `08`, `09`, `10`, `12`, `15`) y 10% demo final (`17`).
 
 ## Objetivos y agenda por bloque
 
@@ -21,6 +21,8 @@ Los ejercicios que no alcancen a resolverse en clase quedan como práctica; los 
 ### Bloque 1 · Módulos 1 y 2: Fundamentos y ecosistema
 
 **Notebooks:** [`00_claves_de_api_y_secretos`](00_claves_de_api_y_secretos.ipynb), [`01_bienvenida_y_entorno`](01_bienvenida_y_entorno.ipynb), [`02_que_es_un_agente`](02_que_es_un_agente.ipynb), [`03_ecosistema_langchain_v1`](03_ecosistema_langchain_v1.ipynb).
+
+**Anexo opcional:** [`04_agente_local_con_ollama`](04_agente_local_con_ollama.ipynb) no forma parte de la agenda de ningún bloque. Se recomienda como lectura o práctica para quien quiera ejecutar el ciclo del agente con un modelo local (*Ollama*, sin claves). Su entorno es `requirements-ollama.txt` (aparte de `requirements.txt`); necesita *Ollama* instalado y `qwen3:1.7b` descargado. Antes de cada edición, repetir sus celdas con el equipo del aula: los tiempos y los fallos de la sección 5 dependen del hardware.
 
 **Descripción:** En este bloque se crearán las claves de API como secretos de *Codespaces*, se verificará el entorno, se construirá a mano el ciclo de un agente, se recorrerá el ecosistema *LangChain* 1.x y se armará la primera cadena con LCEL (*LangChain Expression Language*).
 
@@ -53,7 +55,7 @@ Los 12 minutos de LCEL salen de recortar la verificación del entorno (2), «¿P
 
 ### Bloque 2 · Módulos 2 y 3: Primer agente y diseño de herramientas
 
-**Notebooks:** [`03_ecosistema_langchain_v1`](03_ecosistema_langchain_v1.ipynb) (secciones 3 y 4), [`04_primer_agente_con_create_agent`](04_primer_agente_con_create_agent.ipynb), [`05_herramientas_y_contexto`](05_herramientas_y_contexto.ipynb).
+**Notebooks:** [`03_ecosistema_langchain_v1`](03_ecosistema_langchain_v1.ipynb) (secciones 3 y 4), [`05_primer_agente_con_create_agent`](05_primer_agente_con_create_agent.ipynb), [`06_herramientas_y_contexto`](06_herramientas_y_contexto.ipynb).
 
 **Descripción:** En este bloque se completarán las cadenas con LCEL y la salida estructurada, se construirá el primer agente con `create_agent` y se estudiará cómo el diseño de herramientas y del contexto determina su calidad.
 
@@ -72,19 +74,19 @@ Al terminar, el participante podrá:
 |---|---|---|
 | 13 | Cadenas con LCEL, parte B: `batch()`, `stream()`, `JsonOutputParser`, `RunnableLambda` y ejercicio 1 (cadena con la política) | `03_ecosistema_langchain_v1` (sección 3) |
 | 20 | *Pydantic*, salida estructurada, cadena con `with_structured_output` y ejercicio 2 (el ejercicio 3 queda como práctica) | `03_ecosistema_langchain_v1` (sección 4) |
-| 15 | Herramientas y ejercicio 1 (`crear_ticket`) | `04_primer_agente_con_create_agent` |
-| 12 | El agente (un `Runnable`), su grafo y las trazas | `04_primer_agente_con_create_agent` |
-| 15 | Salida estructurada del agente, *streaming* y ejercicio 2 (*docstring*) | `04_primer_agente_con_create_agent` |
+| 15 | Herramientas y ejercicio 1 (`crear_ticket`) | `05_primer_agente_con_create_agent` |
+| 12 | El agente (un `Runnable`), su grafo y las trazas | `05_primer_agente_con_create_agent` |
+| 15 | Salida estructurada del agente, *streaming* y ejercicio 2 (*docstring*) | `05_primer_agente_con_create_agent` |
 | 5 | Receso | — |
-| 12 | Ingeniería de contexto | `05_herramientas_y_contexto` |
-| 21 | Diseño de herramientas, ejercicio 1 y ejercicio 2 comentado en grupo (lo que falte queda como práctica) | `05_herramientas_y_contexto` |
-| 7 | Errores útiles, salidas acotadas y cierre | `05_herramientas_y_contexto` |
+| 12 | Ingeniería de contexto | `06_herramientas_y_contexto` |
+| 21 | Diseño de herramientas, ejercicio 1 y ejercicio 2 comentado en grupo (lo que falte queda como práctica) | `06_herramientas_y_contexto` |
+| 7 | Errores útiles, salidas acotadas y cierre | `06_herramientas_y_contexto` |
 
-Los 18 minutos extra de `03` (LCEL, parte B, y el cuadro de *Pydantic*) salen de `04` (8: `invoke()` y `stream()` ya se conocen por la interfaz `Runnable`) y de `05` (10: el ejercicio 2 se comenta en grupo en lugar de resolverse en silencio).
+Los 18 minutos extra de `03` (LCEL, parte B, y el cuadro de *Pydantic*) salen de `05` (8: `invoke()` y `stream()` ya se conocen por la interfaz `Runnable`) y de `06` (10: el ejercicio 2 se comenta en grupo en lugar de resolverse en silencio).
 
 ### Bloque 3 · Módulos 3 y 4: RAG y MCP
 
-**Notebooks:** [`06_rag_como_herramienta`](06_rag_como_herramienta.ipynb), [`07_mcp`](07_mcp.ipynb).
+**Notebooks:** [`07_rag_como_herramienta`](07_rag_como_herramienta.ipynb), [`08_mcp`](08_mcp.ipynb).
 
 **Descripción:** En este bloque se conectará el agente a documentos con RAG y a un sistema de tickets con MCP.
 
@@ -99,17 +101,17 @@ Al terminar, el participante podrá:
 
 | Min | Actividad | Notebook |
 |---|---|---|
-| 15 | Fragmentación, *embeddings* e índice vectorial | `06_rag_como_herramienta` |
-| 15 | Búsqueda como herramienta; RAG clásico vs. agéntico | `06_rag_como_herramienta` |
-| 20 | Reordenamiento y ejercicios 1 y 2 | `06_rag_como_herramienta` |
-| 20 | ¿Qué es MCP?; herramientas, recursos y *prompts* del servidor de tickets | `07_mcp` |
+| 15 | Fragmentación, *embeddings* e índice vectorial | `07_rag_como_herramienta` |
+| 15 | Búsqueda como herramienta; RAG clásico vs. agéntico | `07_rag_como_herramienta` |
+| 20 | Reordenamiento y ejercicios 1 y 2 | `07_rag_como_herramienta` |
+| 20 | ¿Qué es MCP?; herramientas, recursos y *prompts* del servidor de tickets | `08_mcp` |
 | 5 | Receso | — |
-| 15 | Agente con políticas + tickets | `07_mcp` |
-| 30 | Servidor propio: ejercicio 1 | `07_mcp` |
+| 15 | Agente con políticas + tickets | `08_mcp` |
+| 30 | Servidor propio: ejercicio 1 | `08_mcp` |
 
 ### Bloque 4 · Módulos 4 y 5: Riesgos de MCP y *middleware*
 
-**Notebooks:** [`07_mcp`](07_mcp.ipynb), [`08_middleware`](08_middleware.ipynb).
+**Notebooks:** [`08_mcp`](08_mcp.ipynb), [`09_middleware`](09_middleware.ipynb).
 
 **Descripción:** En este bloque se revisarán los riesgos de MCP y se agregará control al agente con *middleware*.
 
@@ -125,17 +127,17 @@ Al terminar, el participante podrá:
 
 | Min | Actividad | Notebook |
 |---|---|---|
-| 10 | Ejercicio 2 (antigüedad sin preguntar) | `07_mcp` |
-| 20 | Riesgos de MCP, permisos mínimos, A2A y reto de inyección | `07_mcp` |
-| 15 | ¿Qué es el *middleware*?; *middleware* incluido | `08_middleware` |
-| 25 | Pausar y reanudar; la pila, la interrupción y la reanudación; ejercicio 1 (`edit`) | `08_middleware` |
+| 10 | Ejercicio 2 (antigüedad sin preguntar) | `08_mcp` |
+| 20 | Riesgos de MCP, permisos mínimos, A2A y reto de inyección | `08_mcp` |
+| 15 | ¿Qué es el *middleware*?; *middleware* incluido | `09_middleware` |
+| 25 | Pausar y reanudar; la pila, la interrupción y la reanudación; ejercicio 1 (`edit`) | `09_middleware` |
 | 5 | Receso | — |
-| 30 | *Middleware* propio y ejercicio 2 (aprobar solo lo urgente); el esquema híbrido queda como reto | `08_middleware` |
-| 15 | Caso de diseño: orden de la pila para mover dinero | `08_middleware` |
+| 30 | *Middleware* propio y ejercicio 2 (aprobar solo lo urgente); el esquema híbrido queda como reto | `09_middleware` |
+| 15 | Caso de diseño: orden de la pila para mover dinero | `09_middleware` |
 
 ### Bloque 5 · Módulo 6: *LangGraph*
 
-**Notebooks:** [`09_langgraph_estado_y_grafos`](09_langgraph_estado_y_grafos.ipynb).
+**Notebooks:** [`10_langgraph_estado_y_grafos`](10_langgraph_estado_y_grafos.ipynb).
 
 **Descripción:** En este bloque se construirán grafos explícitos con estado, *checkpointers* e interrupciones, y se convertirá el asistente en un grafo durable.
 
@@ -151,16 +153,16 @@ Al terminar, el participante podrá:
 
 | Min | Actividad | Notebook |
 |---|---|---|
-| 20 | Estado, nodos y aristas con un grafo sin modelos; orquestación frente a agente autónomo | `09_langgraph_estado_y_grafos` |
-| 20 | *Checkpointers*, interrupciones y viaje en el tiempo | `09_langgraph_estado_y_grafos` |
-| 30 | El asistente de soporte como grafo | `09_langgraph_estado_y_grafos` |
+| 20 | Estado, nodos y aristas con un grafo sin modelos; orquestación frente a agente autónomo | `10_langgraph_estado_y_grafos` |
+| 20 | *Checkpointers*, interrupciones y viaje en el tiempo | `10_langgraph_estado_y_grafos` |
+| 30 | El asistente de soporte como grafo | `10_langgraph_estado_y_grafos` |
 | 5 | Receso | — |
-| 15 | Falla y reanudación | `09_langgraph_estado_y_grafos` |
-| 30 | Ejercicios 1 y 2 (ruta `otro`, *streaming* de tokens) | `09_langgraph_estado_y_grafos` |
+| 15 | Falla y reanudación | `10_langgraph_estado_y_grafos` |
+| 30 | Ejercicios 1 y 2 (ruta `otro`, *streaming* de tokens) | `10_langgraph_estado_y_grafos` |
 
 ### Bloque 6 · Módulos 6 y 7: Multiagente y memoria
 
-**Notebooks:** [`10_patrones_multiagente`](10_patrones_multiagente.ipynb), [`11_memoria_de_largo_plazo`](11_memoria_de_largo_plazo.ipynb), [`12_deep_agents`](12_deep_agents.ipynb) (secciones 1 a 3).
+**Notebooks:** [`11_patrones_multiagente`](11_patrones_multiagente.ipynb), [`12_memoria_de_largo_plazo`](12_memoria_de_largo_plazo.ipynb), [`13_deep_agents`](13_deep_agents.ipynb) (secciones 1 a 3).
 
 **Descripción:** En este bloque se comparará un supervisor con especialistas contra un solo agente, se agregará memoria por usuario y se presentarán los agentes profundos.
 
@@ -175,17 +177,17 @@ Al terminar, el participante podrá:
 
 | Min | Actividad | Notebook |
 |---|---|---|
-| 10 | Patrones multiagente | `10_patrones_multiagente` |
-| 25 | Supervisor vs. un solo agente; ejercicio 2 | `10_patrones_multiagente` |
-| 15 | Tipos de memoria; herramientas con `ToolRuntime` | `11_memoria_de_largo_plazo` |
-| 25 | Memoria por usuario; ejercicios 1 y 2 | `11_memoria_de_largo_plazo` |
+| 10 | Patrones multiagente | `11_patrones_multiagente` |
+| 25 | Supervisor vs. un solo agente; ejercicio 2 | `11_patrones_multiagente` |
+| 15 | Tipos de memoria; herramientas con `ToolRuntime` | `12_memoria_de_largo_plazo` |
+| 25 | Memoria por usuario; ejercicios 1 y 2 | `12_memoria_de_largo_plazo` |
 | 5 | Receso | — |
-| 35 | Agente profundo de análisis de políticas, *harness*, `execute` y *sandbox*, y caso de diseño (ejercicio 2) | `12_deep_agents` |
+| 35 | Agente profundo de análisis de políticas, *harness*, `execute` y *sandbox*, y caso de diseño (ejercicio 2) | `13_deep_agents` |
 | 5 | Holgura y cierre | — |
 
 ### Bloque 7 · Módulos 8 y 9: Evaluación y seguridad
 
-**Notebooks:** [`14_evaluacion_y_observabilidad`](14_evaluacion_y_observabilidad.ipynb), [`15_seguridad_costos_y_despliegue`](15_seguridad_costos_y_despliegue.ipynb).
+**Notebooks:** [`15_evaluacion_y_observabilidad`](15_evaluacion_y_observabilidad.ipynb), [`16_seguridad_costos_y_despliegue`](16_seguridad_costos_y_despliegue.ipynb).
 
 **Descripción:** En este bloque se medirá el agente con un conjunto de prueba, se controlarán regresiones y se demostrará una inyección indirecta con sus defensas.
 
@@ -201,16 +203,16 @@ Al terminar, el participante podrá:
 
 | Min | Actividad | Notebook |
 |---|---|---|
-| 15 | ¿Qué se evalúa?; conjunto de prueba, evaluadores y umbral de aceptación | `14_evaluacion_y_observabilidad` |
-| 25 | Ejercicio 1: corregir el peor caso sin regresiones | `14_evaluacion_y_observabilidad` |
-| 20 | LLM como juez (ejercicio 2) | `14_evaluacion_y_observabilidad` |
-| 20 | El experimento en *LangSmith* | `14_evaluacion_y_observabilidad` |
+| 15 | ¿Qué se evalúa?; conjunto de prueba, evaluadores y umbral de aceptación | `15_evaluacion_y_observabilidad` |
+| 25 | Ejercicio 1: corregir el peor caso sin regresiones | `15_evaluacion_y_observabilidad` |
+| 20 | LLM como juez (ejercicio 2) | `15_evaluacion_y_observabilidad` |
+| 20 | El experimento en *LangSmith* | `15_evaluacion_y_observabilidad` |
 | 5 | Receso | — |
-| 35 | Inyección directa e indirecta, defensas y ejercicio 1 (defender el agente); permisos y *sandboxes* se vieron en `12_deep_agents` | `15_seguridad_costos_y_despliegue` |
+| 35 | Inyección directa e indirecta, defensas y ejercicio 1 (defender el agente); permisos y *sandboxes* se vieron en `13_deep_agents` | `16_seguridad_costos_y_despliegue` |
 
 ### Bloque 8 · Módulos 7, 9 y 10: *Agent Skills*, costos, despliegue y demo final
 
-**Notebooks:** [`12_deep_agents`](12_deep_agents.ipynb) (sección 4), [`13_agent_skills`](13_agent_skills.ipynb), [`15_seguridad_costos_y_despliegue`](15_seguridad_costos_y_despliegue.ipynb), [`16_demo_final_integradora`](16_demo_final_integradora.ipynb).
+**Notebooks:** [`13_deep_agents`](13_deep_agents.ipynb) (sección 4), [`14_agent_skills`](14_agent_skills.ipynb), [`16_seguridad_costos_y_despliegue`](16_seguridad_costos_y_despliegue.ipynb), [`17_demo_final_integradora`](17_demo_final_integradora.ipynb).
 
 **Descripción:** En este bloque se empaquetarán procedimientos como *Agent Skills*, se estimarán costos, se revisarán las opciones de despliegue y la lista de verificación, y el instructor presentará el sistema completo.
 
@@ -227,23 +229,23 @@ Al terminar, el participante podrá:
 
 | Min | Actividad | Notebook |
 |---|---|---|
-| 10 | Instrucciones permanentes (`AGENTS.md`), parámetro `memory` y permisos de archivos (sección 4) | `12_deep_agents` |
-| 12 | El formato *Agent Skills*: qué es una *skill* y dónde poner cada tipo de conocimiento (sección 1, 5 min); encabezado y validación, con las salidas del validador sin recorrerlo línea por línea (sección 2, 7 min) | `13_agent_skills` |
-| 12 | Revelación progresiva hecha a mano con modelo falso (sección 3) | `13_agent_skills` |
-| 9 | `SkillsMiddleware`: herramientas reveladas, *skills* fijadas y una demostración con *Gemini* (sección 4) | `13_agent_skills` |
-| 2 | Riesgos y descripciones (sección 5); los ejercicios 1 y 2 y los retos quedan como práctica | `13_agent_skills` |
-| 15 | Costos y ejercicio 2 (costo mensual) | `15_seguridad_costos_y_despliegue` |
-| 10 | Despliegue como servicio: conceptos, `langgraph dev` y llamada con `langgraph_sdk` | `15_seguridad_costos_y_despliegue` |
-| 5 | Lista de verificación para producción | `15_seguridad_costos_y_despliegue` |
+| 10 | Instrucciones permanentes (`AGENTS.md`), parámetro `memory` y permisos de archivos (sección 4) | `13_deep_agents` |
+| 12 | El formato *Agent Skills*: qué es una *skill* y dónde poner cada tipo de conocimiento (sección 1, 5 min); encabezado y validación, con las salidas del validador sin recorrerlo línea por línea (sección 2, 7 min) | `14_agent_skills` |
+| 12 | Revelación progresiva hecha a mano con modelo falso (sección 3) | `14_agent_skills` |
+| 9 | `SkillsMiddleware`: herramientas reveladas, *skills* fijadas y una demostración con *Gemini* (sección 4) | `14_agent_skills` |
+| 2 | Riesgos y descripciones (sección 5); los ejercicios 1 y 2 y los retos quedan como práctica | `14_agent_skills` |
+| 15 | Costos y ejercicio 2 (costo mensual) | `16_seguridad_costos_y_despliegue` |
+| 10 | Despliegue como servicio: conceptos, `langgraph dev` y llamada con `langgraph_sdk` | `16_seguridad_costos_y_despliegue` |
+| 5 | Lista de verificación para producción | `16_seguridad_costos_y_despliegue` |
 | 5 | Receso | — |
-| 5 | Demo: arquitectura y piezas | `16_demo_final_integradora` |
-| 20 | Demo: RAG + MCP + *middleware* + memoria | `16_demo_final_integradora` |
-| 10 | Demo: el grafo completo e interrupción anidada | `16_demo_final_integradora` |
+| 5 | Demo: arquitectura y piezas | `17_demo_final_integradora` |
+| 20 | Demo: RAG + MCP + *middleware* + memoria | `17_demo_final_integradora` |
+| 10 | Demo: el grafo completo e interrupción anidada | `17_demo_final_integradora` |
 | 5 | Preguntas y cierre | — |
 
-Los 35 minutos de `13_agent_skills` salen de la sección 4 de `12_deep_agents` (10: su demostración de *skills* pasó a `13`), del despliegue (5), del grafo de la demo (5), de las preguntas finales (5) y de la regresión al cambiar de modelo (10), que queda como lectura de `16_demo_final_integradora` porque el método ya se practicó en `14_evaluacion_y_observabilidad`.
+Los 35 minutos de `14_agent_skills` salen de la sección 4 de `13_deep_agents` (10: su demostración de *skills* pasó a `14`), del despliegue (5), del grafo de la demo (5), de las preguntas finales (5) y de la regresión al cambiar de modelo (10), que queda como lectura de `17_demo_final_integradora` porque el método ya se practicó en `15_evaluacion_y_observabilidad`.
 
-Para que `13_agent_skills` quepa en 35 minutos, estas partes están marcadas en el *notebook* como «📖 Lectura opcional» y no se recorren en clase (se ejecutan igual; las celdas que siguen no dependen de ellas):
+Para que `14_agent_skills` quepa en 35 minutos, estas partes están marcadas en el *notebook* como «📖 Lectura opcional» y no se recorren en clase (se ejecutan igual; las celdas que siguen no dependen de ellas):
 * Sección 3: la comparación de *tokens* entre el catálogo y las instrucciones completas. El bloque de sintaxis de `count_tokens_approximately()` sí se ve en clase (1 minuto), porque lo usa el *middleware* `espiar` de la demostración con modelo falso.
 * Sección 3: la demostración del agente hecho a mano con *Gemini*; la sección 4 hace la misma prueba con `SkillsMiddleware`.
 * Sección 4: la segunda petición con *Gemini* (la que no debe activar ninguna *skill*, que se practica en el reto 2), la clave `skills_metadata` y la relación con `create_deep_agent()`.
@@ -292,7 +294,7 @@ Sin esos secretos, el *workflow* solo valida la estructura y la sintaxis de los 
 - **`asyncio.run()` en *Jupyter*:** falla porque ya hay un *event loop*; usar `await` directamente en la celda.
 - **Cambios del ecosistema:** las versiones están fijadas en `requirements.txt`; no actualizar durante una edición. Revisar notas de versión de *LangChain*, *LangGraph* y `deepagents` antes de cada edición.
 - **Tickets acumulados entre bloques:** borrar `data/tickets.db` para empezar de cero; el servidor la recrea.
-- **`execute` con un modelo real:** solo lo demuestra el instructor, sin contenido externo ni *skills* de terceros. `LocalShellBackend` no aísla: desde su terminal se pueden leer las variables de entorno de otros procesos (incluida la clave) y salir de `root_dir`. Los participantes usan la celda con el modelo falso de `12_deep_agents`.
+- **`execute` con un modelo real:** solo lo demuestra el instructor, sin contenido externo ni *skills* de terceros. `LocalShellBackend` no aísla: desde su terminal se pueden leer las variables de entorno de otros procesos (incluida la clave) y salir de `root_dir`. Los participantes usan la celda con el modelo falso de `13_deep_agents`.
 - **Tabla de alternativas de `03`:** antes de cada edición, confirmar sus datos en la documentación oficial de cada opción.
-- ***Skills* que no se activan con *Gemini* en `13_agent_skills`:** la causa habitual es la descripción; las celdas con modelo falso muestran el mecanismo aunque el modelo real no elija la *skill*. Las *skills* del taller se validan con `python -m pytest -q tests`.
+- ***Skills* que no se activan con *Gemini* en `14_agent_skills`:** la causa habitual es la descripción; las celdas con modelo falso muestran el mecanismo aunque el modelo real no elija la *skill*. Las *skills* del taller se validan con `python -m pytest -q tests`.
 - **Tiempo insuficiente:** priorizar los laboratorios y dejar los retos como práctica.

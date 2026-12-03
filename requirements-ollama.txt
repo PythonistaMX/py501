@@ -1,0 +1,5 @@
+# Entorno opcional del anexo 04 «Agente local con Ollama». Se instala aparte de requirements.txt:
+#   pip install -r requirements-ollama.txt
+# Mismas versiones de langchain y langchain-core que requirements.txt; el servidor Ollama se instala aparte, en el equipo.
+langchain-ollama==1.2.0
+ollama==0.6.3

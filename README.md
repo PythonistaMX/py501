@@ -56,7 +56,7 @@ Un taller de **8 bloques de 2 horas** sobre *notebooks* de *Jupyter* que corren 
 
 **En este taller se usa *Gemini* de Google** como modelo por defecto (`google_genai:gemini-3.8-flash`) y para *embeddings* (`google_genai:gemini-embedding-001`). Todos los ejemplos, ejercicios y soluciones están escritos para esa configuración, y la única clave obligatoria es `GOOGLE_API_KEY`.
 
-El código **no depende de Gemini**: *LangChain* usa la misma interfaz para cualquier proveedor y basta cambiar la cadena `"proveedor:modelo"` (el *notebook* `03` lo demuestra con *OpenAI* y *Anthropic*). Usamos un solo modelo para que todo el grupo vea el mismo comportamiento y compare resultados en igualdad de condiciones. Para cambiarlo en todo el taller, define las variables de entorno `MODELO` y `EMBEDDINGS`.
+El código **no depende de Gemini**: *LangChain* usa la misma interfaz para cualquier proveedor y basta cambiar la cadena `"proveedor:modelo"` (el *notebook* `03` lo demuestra con *OpenAI* y *Anthropic*). Usamos un solo modelo para que todo el grupo vea el mismo comportamiento y compare resultados en igualdad de condiciones. Para cambiarlo en todo el taller, define las variables de entorno `MODELO` y `EMBEDDINGS`. El anexo opcional `04` ejecuta un modelo local con *Ollama* y no usa ninguna clave.
 
 A lo largo del taller se construye un mismo sistema: el **asistente de soporte interno** de *Andina Logística*, una empresa ficticia, que consulta políticas y gestiona tickets por MCP.
 
@@ -82,7 +82,7 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 ### Cómo funciona el material
 
 * **Piezas:** *notebooks* del alumno (la fuente de la verdad del taller), sus versiones resueltas en `soluciones/`, los datos del caso ficticio en `data/`, el servidor MCP en `mcp_servers/`, las pruebas sin claves en `tests/` y la guía del instructor (`INSTRUCTOR_GUIDE.md`).
-* **Ejercicios:** los *notebooks* `02` a `15` tienen **ejercicios básicos** y **retos opcionales**; se trabajan en clase y como práctica. `00` y `01` no tienen ejercicios porque preparan el entorno (claves y verificación), y `16` tampoco, porque es la demo del instructor y la referencia para construir tu propio agente.
+* **Ejercicios:** los *notebooks* `02` a `16` tienen **ejercicios básicos** y **retos opcionales**; se trabajan en clase y como práctica. `00` y `01` no tienen ejercicios porque preparan el entorno (claves y verificación), y `17` tampoco, porque es la demo del instructor y la referencia para construir tu propio agente.
 * **Bloques y *notebooks*:** cada bloque de 2 horas abarca uno o varios *notebooks*, en orden; la guía del instructor detalla la agenda de cada bloque.
 * **Versión:** cada edición del taller corresponde a una etiqueta (*tag*) de este repositorio; usa la etiqueta que te indique el instructor para tener exactamente el mismo material.
 
@@ -93,19 +93,20 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 - [01_bienvenida_y_entorno.ipynb](01_bienvenida_y_entorno.ipynb)
 - [02_que_es_un_agente.ipynb](02_que_es_un_agente.ipynb)
 - [03_ecosistema_langchain_v1.ipynb](03_ecosistema_langchain_v1.ipynb)
-- [04_primer_agente_con_create_agent.ipynb](04_primer_agente_con_create_agent.ipynb)
-- [05_herramientas_y_contexto.ipynb](05_herramientas_y_contexto.ipynb)
-- [06_rag_como_herramienta.ipynb](06_rag_como_herramienta.ipynb)
-- [07_mcp.ipynb](07_mcp.ipynb)
-- [08_middleware.ipynb](08_middleware.ipynb)
-- [09_langgraph_estado_y_grafos.ipynb](09_langgraph_estado_y_grafos.ipynb)
-- [10_patrones_multiagente.ipynb](10_patrones_multiagente.ipynb)
-- [11_memoria_de_largo_plazo.ipynb](11_memoria_de_largo_plazo.ipynb)
-- [12_deep_agents.ipynb](12_deep_agents.ipynb)
-- [13_agent_skills.ipynb](13_agent_skills.ipynb)
-- [14_evaluacion_y_observabilidad.ipynb](14_evaluacion_y_observabilidad.ipynb)
-- [15_seguridad_costos_y_despliegue.ipynb](15_seguridad_costos_y_despliegue.ipynb)
-- [16_demo_final_integradora.ipynb](16_demo_final_integradora.ipynb)
+- [04_agente_local_con_ollama.ipynb](04_agente_local_con_ollama.ipynb) *(anexo opcional)*
+- [05_primer_agente_con_create_agent.ipynb](05_primer_agente_con_create_agent.ipynb)
+- [06_herramientas_y_contexto.ipynb](06_herramientas_y_contexto.ipynb)
+- [07_rag_como_herramienta.ipynb](07_rag_como_herramienta.ipynb)
+- [08_mcp.ipynb](08_mcp.ipynb)
+- [09_middleware.ipynb](09_middleware.ipynb)
+- [10_langgraph_estado_y_grafos.ipynb](10_langgraph_estado_y_grafos.ipynb)
+- [11_patrones_multiagente.ipynb](11_patrones_multiagente.ipynb)
+- [12_memoria_de_largo_plazo.ipynb](12_memoria_de_largo_plazo.ipynb)
+- [13_deep_agents.ipynb](13_deep_agents.ipynb)
+- [14_agent_skills.ipynb](14_agent_skills.ipynb)
+- [15_evaluacion_y_observabilidad.ipynb](15_evaluacion_y_observabilidad.ipynb)
+- [16_seguridad_costos_y_despliegue.ipynb](16_seguridad_costos_y_despliegue.ipynb)
+- [17_demo_final_integradora.ipynb](17_demo_final_integradora.ipynb)
 
 #### 🔹 Módulo 1: Fundamentos de sistemas agénticos
 * `00` - Claves de API: qué es un secreto, el modelo del taller (*Gemini*), obtener las claves de *Gemini* y *LangSmith*, guardarlas como secretos de *Codespaces*, verificarlas sin mostrarlas, auditar que no haya claves en el repositorio, errores comunes, fugas, ejecución local y secretos de GitHub Actions.
@@ -114,37 +115,38 @@ El taller consta de **8 bloques de 2 horas**, divididos en 10 módulos. Los *not
 
 #### 🔹 Módulo 2: El ecosistema *LangChain* v1
 * `03` - Mapa de paquetes; `init_chat_model` con `"proveedor:modelo"`; `content_blocks` y `usage_metadata`; comparación de modelos; cadenas con LCEL (plantillas, analizadores e interfaz `Runnable`); salida estructurada con *Pydantic*; procesamiento en lote.
-* `04` - Laboratorio: herramientas con `@tool`, `create_agent`, el grafo que genera, `response_format`, *streaming* y trazas en *LangSmith*.
+* `04` - Anexo opcional, **sin claves**: agente con un modelo local en *Ollama* (`ChatOllama`, `bind_tools()`, ciclo agente-herramienta), siete experimentos sobre dónde fallan los modelos pequeños, requisitos de hardware, veredicto sobre *Codespaces* y alternativas (*vLLM*, *llama.cpp*). Requiere *Ollama* en tu equipo y `pip install -r requirements-ollama.txt`.
+* `05` - Laboratorio: herramientas con `@tool`, `create_agent`, el grafo que genera, `response_format`, *streaming* y trazas en *LangSmith*.
 
 #### 🔹 Módulo 3: Herramientas, contexto y RAG
-* `05` - Ingeniería de contexto; diseño de herramientas (nombres, descripciones, tipos, granularidad, errores útiles); proteger el contexto.
-* `06` - Laboratorio: fragmentación por estructura y tamaño, *embeddings*, índice vectorial, RAG agéntico y reordenamiento.
+* `06` - Ingeniería de contexto; diseño de herramientas (nombres, descripciones, tipos, granularidad, errores útiles); proteger el contexto.
+* `07` - Laboratorio: fragmentación por estructura y tamaño, *embeddings*, índice vectorial, RAG agéntico y reordenamiento.
 
 #### 🔹 Módulo 4: MCP y comunicación entre agentes
-* `07` - Arquitectura de MCP y transportes; agente con políticas y tickets; servidor MCP propio; riesgos de MCP, inyección por resultados y A2A.
+* `08` - Arquitectura de MCP y transportes; agente con políticas y tickets; servidor MCP propio; riesgos de MCP, inyección por resultados y A2A.
 
 #### 🔹 Módulo 5: *Middleware*
-* `08` - *Middleware* incluido (aprobación humana, datos personales, límites); decisiones aprobar, editar y rechazar; *middleware* propio con `@wrap_tool_call`; orden de la pila.
+* `09` - *Middleware* incluido (aprobación humana, datos personales, límites); decisiones aprobar, editar y rechazar; *middleware* propio con `@wrap_tool_call`; orden de la pila.
 
 #### 🔹 Módulo 6: *LangGraph*
-* `09` - Estado, reductores, nodos y aristas condicionales; *checkpointers*, `interrupt` y viaje en el tiempo; el asistente como grafo; falla y reanudación.
-* `10` - Patrones multiagente; supervisor con especialistas como herramientas; comparación de latencia y tokens contra un solo agente.
+* `10` - Estado, reductores, nodos y aristas condicionales; *checkpointers*, `interrupt` y viaje en el tiempo; el asistente como grafo; falla y reanudación.
+* `11` - Patrones multiagente; supervisor con especialistas como herramientas; comparación de latencia y tokens contra un solo agente.
 
 #### 🔹 Módulo 7: Memoria y *Deep Agents*
-* `11` - Memoria de corto y largo plazo; *store* por usuario con `ToolRuntime`; olvidar; memoria semántica.
-* `12` - `create_deep_agent`: lista de tareas, sistema de archivos virtual y subagentes; cuándo usar cada nivel de abstracción; qué es un *harness*; `execute` y *sandboxes*; instrucciones permanentes con `AGENTS.md`; riesgo de instrucciones de terceros y permisos de archivos.
-* `13` - *Agent Skills*: el formato abierto `SKILL.md` y su encabezado; validación contra la especificación; revelación progresiva hecha a mano con `@wrap_model_call` y herramientas de activación; `SkillsMiddleware` y `FilesystemMiddleware` de `deepagents` con `create_agent`; herramientas reveladas con `include_tools`; *skills* fijadas con `pinned_skills`; riesgos y descripciones que se evalúan.
+* `12` - Memoria de corto y largo plazo; *store* por usuario con `ToolRuntime`; olvidar; memoria semántica.
+* `13` - `create_deep_agent`: lista de tareas, sistema de archivos virtual y subagentes; cuándo usar cada nivel de abstracción; qué es un *harness*; `execute` y *sandboxes*; instrucciones permanentes con `AGENTS.md`; riesgo de instrucciones de terceros y permisos de archivos.
+* `14` - *Agent Skills*: el formato abierto `SKILL.md` y su encabezado; validación contra la especificación; revelación progresiva hecha a mano con `@wrap_model_call` y herramientas de activación; `SkillsMiddleware` y `FilesystemMiddleware` de `deepagents` con `create_agent`; herramientas reveladas con `include_tools`; *skills* fijadas con `pinned_skills`; riesgos y descripciones que se evalúan.
 
 #### 🔹 Módulo 8: Evaluación y observabilidad
-* `14` - Conjunto de 15 casos típicos, límite y adversarios; evaluación de respuesta y trayectoria; regresiones; LLM como juez; experimentos en *LangSmith*.
+* `15` - Conjunto de 15 casos típicos, límite y adversarios; evaluación de respuesta y trayectoria; regresiones; LLM como juez; experimentos en *LangSmith*.
 
 #### 🔹 Módulo 9: Seguridad, costos y despliegue
-* `15` - Inyección directa e indirecta y defensa en profundidad; costo por conversación; despliegue como servicio con *LangSmith Deployment* (`langgraph dev`), contenedor propio y *runtimes* de nube; lista de verificación de 20 puntos.
+* `16` - Inyección directa e indirecta y defensa en profundidad; costo por conversación; despliegue como servicio con *LangSmith Deployment* (`langgraph dev`), contenedor propio y *runtimes* de nube; lista de verificación de 20 puntos.
 
 #### 🔹 Módulo 10: Demo final
-* `16` - Sistema completo: RAG, MCP, grafo con clasificador, *middleware*, memoria por usuario y prueba de regresión.
+* `17` - Sistema completo: RAG, MCP, grafo con clasificador, *middleware*, memoria por usuario y prueba de regresión.
 
-> **📝 Nota:** Las celdas `# TU CÓDIGO AQUÍ` y **✍️ Tu respuesta** son para ti. Las versiones resueltas están en `soluciones/` (`NN_..._soluciones.ipynb`); `00`, `01` y `16` no tienen ejercicios. Cada *notebook* es independiente y se puede abrir y ejecutar por separado.
+> **📝 Nota:** Las celdas `# TU CÓDIGO AQUÍ` y **✍️ Tu respuesta** son para ti. Las versiones resueltas están en `soluciones/` (`NN_..._soluciones.ipynb`); `00`, `01` y `17` no tienen ejercicios. Cada *notebook* es independiente y se puede abrir y ejecutar por separado.
 
 #### 📁 Datos y servicios
 * `data/politicas/` - Políticas internas de *Andina Logística* (empresa ficticia): vacaciones, equipo de cómputo y gastos de viaje.
@@ -220,13 +222,13 @@ En local, la celda de preparación de cada *notebook* carga `.env` automáticame
 
 Esta nota es para quien mantiene el taller; no cambia nada de lo que hace el alumno.
 
-* **Qué pasa.** La sección 3 de `15_seguridad_costos_y_despliegue.ipynb` levanta un servidor local con `langgraph dev`, que viene en el paquete `langgraph-cli[inmem]==0.4.44`. Ese paquete instala a su vez `langgraph-api` 0.17.8. A un paquete que llega así, porque otro lo necesita y no porque se pida en `requirements.txt`, se le llama dependencia transitiva.
+* **Qué pasa.** La sección 3 de `16_seguridad_costos_y_despliegue.ipynb` levanta un servidor local con `langgraph dev`, que viene en el paquete `langgraph-cli[inmem]==0.4.44`. Ese paquete instala a su vez `langgraph-api` 0.17.8. A un paquete que llega así, porque otro lo necesita y no porque se pida en `requirements.txt`, se le llama dependencia transitiva.
 * **Por qué es un riesgo.** `langgraph-api` 0.17.8 ya no tiene soporte (*End of Life*): sus autores ya no publican correcciones de errores ni de seguridad para esa versión. El propio servidor lo avisa al iniciar: «langgraph-api 0.17.8 is End of Life. No bug fixes or security updates will be provided».
-* **Por qué no se actualiza.** Las versiones nuevas de `langgraph-api` (0.18 y posteriores) exigen la versión 2 del SDK de MCP (la biblioteca oficial de *Python* del protocolo MCP, el paquete `mcp`): `mcp>=2.3.0,<3`. En cambio, `langchain-mcp-adapters==0.3.2`, que es su versión más reciente y la que usa `07_mcp.ipynb`, solo funciona con la versión 1: `mcp>=1.24.0,<2.0.0`. Las dos exigencias no se pueden cumplir en el mismo entorno, así que `requirements.txt` fija `mcp==1.30.0` y `langgraph-api` se queda en 0.17.8.
-* **Qué tan grave es.** El riesgo se limita a ese servidor de desarrollo de la sección 3 de `15`: escucha solo en la propia máquina (`127.0.0.1`), no se expone a internet y no se usa en el resto del taller.
+* **Por qué no se actualiza.** Las versiones nuevas de `langgraph-api` (0.18 y posteriores) exigen la versión 2 del SDK de MCP (la biblioteca oficial de *Python* del protocolo MCP, el paquete `mcp`): `mcp>=2.3.0,<3`. En cambio, `langchain-mcp-adapters==0.3.2`, que es su versión más reciente y la que usa `08_mcp.ipynb`, solo funciona con la versión 1: `mcp>=1.24.0,<2.0.0`. Las dos exigencias no se pueden cumplir en el mismo entorno, así que `requirements.txt` fija `mcp==1.30.0` y `langgraph-api` se queda en 0.17.8.
+* **Qué tan grave es.** El riesgo se limita a ese servidor de desarrollo de la sección 3 de `16`: escucha solo en la propia máquina (`127.0.0.1`), no se expone a internet y no se usa en el resto del taller.
 * **Salida propuesta, todavía no aplicada:**
   * Sacar `langgraph-cli[inmem]` de `requirements.txt` y usarlo solo en esa sección, en un entorno aparte. Por ejemplo, `uvx --from "langgraph-cli[inmem]==0.4.44" langgraph dev --no-browser` (`uvx` ejecuta una herramienta en un entorno temporal propio, sin instalarla en el entorno del taller), o un archivo `requirements-despliegue.txt` con su propio entorno virtual. Así el entorno del taller deja de tener el conflicto con `mcp`, y el servidor local puede usar una versión de `langgraph-api` con soporte.
-  * Más adelante, cuando `langchain.mcp.MCPAdapter` (todavía en beta, es decir, en prueba, y basado en la versión 2 del SDK) adapte también los *resources* (datos que un servidor MCP ofrece para leer) y los *prompts* (plantillas de mensajes que ofrece el servidor), migrar `07_mcp.ipynb` a ese adaptador y quitar la restricción `mcp<2`.
+  * Más adelante, cuando `langchain.mcp.MCPAdapter` (todavía en beta, es decir, en prueba, y basado en la versión 2 del SDK) adapte también los *resources* (datos que un servidor MCP ofrece para leer) y los *prompts* (plantillas de mensajes que ofrece el servidor), migrar `08_mcp.ipynb` a ese adaptador y quitar la restricción `mcp<2`.
 
 ---
 

@@ -7,13 +7,13 @@ La celda de preparación no lanza RuntimeError si MODELO no empieza por
 «google_genai» (por eso se exporta MODELO=simulado). A continuación el
 runner inserta, solo en memoria, una celda que sustituye MODELO por un
 GenericFakeChatModel (la misma familia que tests/test_skills.py y las
-demostraciones con modelo_falso() del notebook 13), parchea
-init_chat_model y, para el almacén semántico del 11, init_embeddings
+demostraciones con modelo_falso() del notebook 14), parchea
+init_chat_model y, para el almacén semántico del 12, init_embeddings
 con FakeEmbeddings(size=3072).
 
 Uso:
   PY501_FAKE_LLM=1 python tests/ejecutar_con_modelo_falso.py
-  PY501_FAKE_LLM=1 python tests/ejecutar_con_modelo_falso.py 13_agent_skills.ipynb
+  PY501_FAKE_LLM=1 python tests/ejecutar_con_modelo_falso.py 14_agent_skills.ipynb
 """
 
 from __future__ import annotations
@@ -29,33 +29,34 @@ from nbclient import NotebookClient
 # con su motivo (comprobado el 29-nov-2026 sobre la serie de IA + docente):
 #   03 y su solución — comparan MODELO.startswith("google_genai:"), leen
 #     usage_metadata y parsean JSON; el falso no los reproduce.
-#   06 y su solución — with_structured_output (.puntajes) no está simulado.
-#   08 y su solución — el falso no dispara la aprobación humana (__interrupt__).
-#   09 y su solución — salida estructurada (.tipo) e historial del grafo.
-#   16 (no tiene solución) — salida estructurada (.tipo), igual que el 09.
+#   04 y su solución — anexo opcional con Ollama; esta CI no lo ejecuta (hace falta un modelo local).
+#   07 y su solución — with_structured_output (.puntajes) no está simulado.
+#   09 y su solución — el falso no dispara la aprobación humana (__interrupt__).
+#   10 y su solución — salida estructurada (.tipo) e historial del grafo.
+#   17 (no tiene solución) — salida estructurada (.tipo), igual que el 10.
 NOTEBOOKS_CON_MODELO_FALSO = [
     "00_claves_de_api_y_secretos.ipynb",
     "01_bienvenida_y_entorno.ipynb",
     "02_que_es_un_agente.ipynb",
-    "04_primer_agente_con_create_agent.ipynb",
-    "05_herramientas_y_contexto.ipynb",
-    "07_mcp.ipynb",
-    "10_patrones_multiagente.ipynb",
-    "11_memoria_de_largo_plazo.ipynb",
-    "12_deep_agents.ipynb",
-    "13_agent_skills.ipynb",
-    "14_evaluacion_y_observabilidad.ipynb",
-    "15_seguridad_costos_y_despliegue.ipynb",
+    "05_primer_agente_con_create_agent.ipynb",
+    "06_herramientas_y_contexto.ipynb",
+    "08_mcp.ipynb",
+    "11_patrones_multiagente.ipynb",
+    "12_memoria_de_largo_plazo.ipynb",
+    "13_deep_agents.ipynb",
+    "14_agent_skills.ipynb",
+    "15_evaluacion_y_observabilidad.ipynb",
+    "16_seguridad_costos_y_despliegue.ipynb",
     "soluciones/02_que_es_un_agente_soluciones.ipynb",
-    "soluciones/04_primer_agente_con_create_agent_soluciones.ipynb",
-    "soluciones/05_herramientas_y_contexto_soluciones.ipynb",
-    "soluciones/07_mcp_soluciones.ipynb",
-    "soluciones/10_patrones_multiagente_soluciones.ipynb",
-    "soluciones/11_memoria_de_largo_plazo_soluciones.ipynb",
-    "soluciones/12_deep_agents_soluciones.ipynb",
-    "soluciones/13_agent_skills_soluciones.ipynb",
-    "soluciones/14_evaluacion_y_observabilidad_soluciones.ipynb",
-    "soluciones/15_seguridad_costos_y_despliegue_soluciones.ipynb",
+    "soluciones/05_primer_agente_con_create_agent_soluciones.ipynb",
+    "soluciones/06_herramientas_y_contexto_soluciones.ipynb",
+    "soluciones/08_mcp_soluciones.ipynb",
+    "soluciones/11_patrones_multiagente_soluciones.ipynb",
+    "soluciones/12_memoria_de_largo_plazo_soluciones.ipynb",
+    "soluciones/13_deep_agents_soluciones.ipynb",
+    "soluciones/14_agent_skills_soluciones.ipynb",
+    "soluciones/15_evaluacion_y_observabilidad_soluciones.ipynb",
+    "soluciones/16_seguridad_costos_y_despliegue_soluciones.ipynb",
 ]
 
 INJECT = r'''
@@ -78,7 +79,7 @@ if os.environ.get("PY501_FAKE_LLM") == "1" or (isinstance(MODELO, str) and MODEL
         _chat_models.init_chat_model = lambda *a, **k: MODELO
     except Exception:
         pass
-    # El 11 (soluciones) llama init_embeddings(EMBEDDINGS) para el almacén semántico.
+    # El 12 (soluciones) llama init_embeddings(EMBEDDINGS) para el almacén semántico.
     try:
         from langchain_core.embeddings.fake import FakeEmbeddings as _FE
         EMBEDDINGS = _FE(size=3072)
