@@ -1183,9 +1183,9 @@ langgraph==1.2.24 \
     #   langchain
     #   langgraph-api
     #   langgraph-runtime-inmem
-langgraph-api==0.17.8 \
-    --hash=sha256:6e0509f1b6e9ee9cd3cf5df14adb2c8bda3cfc608720b2d33e89c11bcfd6f474 \
-    --hash=sha256:8f1583e7911ce519cfca642207e6335c87e0cd32e1bc284b637369d593fb4ea7
+langgraph-api==0.19.1 \
+    --hash=sha256:5639eb1c86fa218d2f811b620e6258ae81278f9810abafeff593ab8a2fac8a7c \
+    --hash=sha256:abf6b849f49f58dfdc13b1bcc8d1e11df4fb982ff2a19528100cc81b15a26560
     # via langgraph-cli
 langgraph-checkpoint==4.3.2 \
     --hash=sha256:60e02eb2c2eefc4c22fb1549f1c90b85ce9617377604596c5f34fbd6af0bd6e9 \
@@ -1208,9 +1208,9 @@ langgraph-prebuilt==1.1.3 \
     --hash=sha256:7b55eb1c2004348b73b9af9e2f81e5f3eda47dcf13d885ccb4195538426c55ce \
     --hash=sha256:7ee72332e925000e3d24d2d491dd0ebb9d3a44dbffe650185943b730a832cf6d
     # via langgraph
-langgraph-runtime-inmem==0.37.8 \
-    --hash=sha256:535850f644bed65b896a970802fb94eb4d7e0e7b7fd55e6d52a6be3d33b675a5 \
-    --hash=sha256:77165d3a6ecfb4db62bea950a082fb3bd2d7f721a375cd43c039ebef273c7ecd
+langgraph-runtime-inmem==0.39.0 \
+    --hash=sha256:9e7597e0582ac292f0a7962790496c4167673eb674bd0e65f9973f18317b5e4c \
+    --hash=sha256:eab4f0580839ad46f986df209ec96cd23ef32cc3a4dd389137cc3c44c7c43ee7
     # via
     #   langgraph-api
     #   langgraph-cli
