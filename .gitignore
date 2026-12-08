@@ -129,3 +129,5 @@ data/privado/
 data/*.db*
 data/despliegue/
 mcp_servers/mi_servidor.py
+
+.devcontainer/devcontainer-lock.json
