@@ -1,4 +1,4 @@
-"""Pruebas sin claves de API de las skills del taller (13_agent_skills).
+"""Pruebas sin claves de API de las skills del taller (14_agent_skills).
 
 Comprueban que cada skill de data/ cumple la especificación Agent Skills
 (https://agentskills.io/specification), que SkillsMiddleware de deepagents la

@@ -13,6 +13,32 @@ updates:
     cooldown:
       default-days: 7
       semver-major-days: 14
+    # Versiones que Dependabot NO debe proponer porque, hoy, no se pueden
+    # instalar junto con el resto del entorno (el lock se rompe y falla el
+    # job «validar»). Dependabot cambia cada línea del lock por separado, sin
+    # comprobar que las demás librerías la admitan. Quitar cada regla cuando
+    # el paquete que la causa lo permita (y regenerar el lock con uv).
+    ignore:
+      # langgraph-api 0.18 o superior exige mcp 2.x, pero langchain-mcp-adapters
+      # 0.3.x exige mcp 1.x. Además, cada versión de langgraph-api admite solo
+      # un rango de langgraph-runtime-inmem (la 0.17.x, la 0.37.x), así que
+      # tampoco se puede subir esta última por separado.
+      - dependency-name: "mcp"
+        versions: [">=2.0.0"]
+      - dependency-name: "langgraph-api"
+        versions: [">=0.18.0"]
+      - dependency-name: "langgraph-runtime-inmem"
+        versions: [">=0.38.0"]
+      # langgraph-api fija estas tres con un tope; subirlas rompe la instalación.
+      - dependency-name: "grpcio-health-checking"
+        versions: [">=1.82.0"]
+      - dependency-name: "grpcio-tools"
+        versions: [">1.81.1"]
+      - dependency-name: "jsonschema-rs"
+        versions: [">=0.45.0"]
+      # google-genai (hasta su última versión) exige tenacity menor que 9.2.0.
+      - dependency-name: "tenacity"
+        versions: [">=9.2.0"]
     groups:
       langchain-stack:
         patterns:

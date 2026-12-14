@@ -15,11 +15,11 @@ langchain-anthropic==1.7.13
 # MCP
 langchain-mcp-adapters==0.3.2
 mcp==1.30.0
-# Despliegue local (langgraph dev) para la sección 3 de 15_seguridad_costos_y_despliegue
+# Despliegue local (langgraph dev) para la sección 3 de 16_seguridad_costos_y_despliegue
 langgraph-cli[inmem]==0.4.44
 # Deep Agents (antes de la 1.0: puede romper compatibilidad entre versiones menores)
 deepagents==0.7.43
-# Encabezados YAML de SKILL.md (se importa directamente en el notebook 13)
+# Encabezados YAML de SKILL.md (se importa directamente en el notebook 14)
 pyyaml==6.0.4
 # Pruebas sin claves de las skills (python -m pytest -q tests)
 pytest==9.2.0
