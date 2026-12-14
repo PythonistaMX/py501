@@ -108,3 +108,34 @@ jobs:
         run: |
           python -m ipykernel install --user --name python3
           python tests/ejecutar_con_modelo_falso.py
+
+  # Construye la imagen del devcontainer (.devcontainer/Dockerfile) y, dentro
+  # de ella, instala las dependencias igual que el devcontainer
+  # (postCreateCommand de devcontainer.json) y corre las pruebas sin claves.
+  # Así, un cambio de imagen (por ejemplo, el de Dependabot a Python 3.15) se
+  # prueba antes de fusionarlo. No usa claves de API ni modelos reales.
+  devcontainer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the devcontainer image
+        run: docker build --tag py501-devcontainer .devcontainer
+
+      # Se corre como root dentro del contenedor para poder escribir en la
+      # carpeta montada del runner; es solo una prueba desechable.
+      - name: Install dependencies and run offline tests inside the devcontainer
+        run: |
+          docker run --rm --user root \
+            --volume "$PWD:/workspace" --workdir /workspace \
+            --env PY501_FAKE_LLM=1 --env MODELO=simulado \
+            py501-devcontainer bash -euxc '
+              python --version
+              python -m pip install --no-cache-dir -r requirements.txt
+              python -m pytest -q tests
+              python -m ipykernel install --user --name python3
+              python tests/ejecutar_con_modelo_falso.py
+            '
