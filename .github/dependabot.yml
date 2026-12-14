@@ -29,6 +29,10 @@ updates:
         versions: [">=0.18.0"]
       - dependency-name: "langgraph-runtime-inmem"
         versions: [">=0.38.0"]
+      # langgraph-api 0.17.x exige grpcio menor que 1.86.0 (hoy va en 1.85.x);
+      # grpcio 1.86 o superior deja el lock sin solución.
+      - dependency-name: "grpcio"
+        versions: [">=1.86.0"]
       # langgraph-api fija estas tres con un tope; subirlas rompe la instalación.
       - dependency-name: "grpcio-health-checking"
         versions: [">=1.82.0"]
