@@ -26,7 +26,7 @@ pytest==9.2.0
 # Cálculo numérico (búsqueda vectorial en memoria)
 numpy==2.5.5
 # Jupyter
-jupyterlab==4.6.6
+jupyterlab==4.6.7
 ipykernel==7.4.0
 nbformat==5.11.1
 python-dotenv==1.2.4
