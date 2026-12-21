@@ -49,11 +49,32 @@ updates:
       # langgraph-cli 0.5.1 o superior no se puede instalar junto con el resto.
       - dependency-name: "langgraph-cli"
         versions: [">=0.5.1"]
-      # langgraph-api (también su última versión) exige
-      # opentelemetry-exporter-prometheus menor que 0.67; la 0.67 o superior
-      # deja el lock sin solución y falla el job «validar».
+      # OpenTelemetry: langgraph-api (también su última versión) exige que
+      # opentelemetry-exporter-prometheus sea menor que 0.67. Las versiones
+      # beta, como la 0.67b1, cuentan como anteriores a 0.67, por eso el
+      # límite se escribe «>=0.67b0» y no «>=0.67». Además, los paquetes de
+      # OpenTelemetry publican sus versiones juntos: si uno sube a la serie
+      # 1.46 / 0.67b, los demás también, y el lock deja de poder instalarse.
+      # Por eso se ignoran todos los paquetes de la familia a partir de esa
+      # serie. Quitar estas reglas cuando langgraph-api admita la 0.67.
       - dependency-name: "opentelemetry-exporter-prometheus"
-        versions: [">=0.67"]
+        versions: [">=0.67b0"]
+      - dependency-name: "opentelemetry-api"
+        versions: [">=1.46.0"]
+      - dependency-name: "opentelemetry-sdk"
+        versions: [">=1.46.0"]
+      - dependency-name: "opentelemetry-proto"
+        versions: [">=1.46.0"]
+      - dependency-name: "opentelemetry-exporter-otlp-proto-common"
+        versions: [">=1.46.0"]
+      - dependency-name: "opentelemetry-exporter-otlp-proto-http"
+        versions: [">=1.46.0"]
+      - dependency-name: "opentelemetry-exporter-http-transport"
+        versions: [">=0.67b0"]
+      - dependency-name: "opentelemetry-exporter-otlp-common"
+        versions: [">=0.67b0"]
+      - dependency-name: "opentelemetry-semantic-conventions"
+        versions: [">=0.67b0"]
     groups:
       langchain-stack:
         patterns:
