@@ -1,5 +1,5 @@
 # Actualiza Actions fijadas por SHA y pines de pip, con menos ruido.
-# Dependabot actualiza requirements.txt. Tras fusionar un PR de pines,
+# Dependabot actualiza requirements.txt (y su línea en el lock). Tras fusionar un PR de pines,
 # hay que regenerar el lock:
 #   uv pip compile requirements.txt --generate-hashes --python-version 3.14 -o requirements.lock.txt
 version: 2
@@ -13,6 +13,42 @@ updates:
     cooldown:
       default-days: 7
       semver-major-days: 14
+    # Solo se proponen actualizaciones de las librerías que el taller pide
+    # directamente en requirements.txt y requirements-ollama.txt (lista
+    # «allow»). Sin esta lista, Dependabot también trata como directas las
+    # librerías que aparecen solo en requirements.lock.txt, es decir, las que
+    # otras librerías instalan por dentro (indirectas). Al subir una de esas
+    # por separado, sin comprobar qué admiten las demás, se abren PR que no se
+    # pueden instalar, como el #41 (uuid-utils 1.3.0, que langsmith no
+    # admite). Las indirectas se actualizan al regenerar el lock con uv
+    # después de cambiar requirements.txt.
+    # Si se añade una librería nueva a requirements.txt o a
+    # requirements-ollama.txt, hay que añadirla también a esta lista.
+    allow:
+      - dependency-name: "langchain"
+      - dependency-name: "langchain-core"
+      - dependency-name: "langgraph"
+      - dependency-name: "langgraph-checkpoint-sqlite"
+      - dependency-name: "langsmith"
+      - dependency-name: "langchain-text-splitters"
+      - dependency-name: "langchain-google-genai"
+      - dependency-name: "google-genai"
+      - dependency-name: "langchain-openai"
+      - dependency-name: "langchain-anthropic"
+      - dependency-name: "langchain-mcp-adapters"
+      - dependency-name: "mcp"
+      - dependency-name: "langgraph-cli"
+      - dependency-name: "deepagents"
+      - dependency-name: "pyyaml"
+      - dependency-name: "pytest"
+      - dependency-name: "numpy"
+      - dependency-name: "jupyterlab"
+      - dependency-name: "ipykernel"
+      - dependency-name: "nbformat"
+      - dependency-name: "python-dotenv"
+      - dependency-name: "nbclient"
+      - dependency-name: "langchain-ollama"
+      - dependency-name: "ollama"
     # Versiones que Dependabot NO debe proponer porque, hoy, no se pueden
     # instalar junto con el resto del entorno (el lock se rompe y falla el
     # job «validar»). Dependabot cambia cada línea del lock por separado, sin
