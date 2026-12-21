@@ -10,7 +10,7 @@ langchain-text-splitters==1.2.0
 # Proveedores de modelos (Gemini por defecto; OpenAI y Anthropic opcionales)
 langchain-google-genai==4.6.0
 google-genai==3.9.0   # se importa directamente en el notebook 03 (SDK del proveedor)
-langchain-openai==1.8.9
+langchain-openai==1.8.10
 langchain-anthropic==1.9.1
 # MCP
 langchain-mcp-adapters==0.3.2
@@ -18,7 +18,7 @@ mcp==1.30.0
 # Despliegue local (langgraph dev) para la sección 3 de 16_seguridad_costos_y_despliegue
 langgraph-cli[inmem]==0.5.0
 # Deep Agents (antes de la 1.0: puede romper compatibilidad entre versiones menores)
-deepagents==0.7.49
+deepagents==0.7.50
 # Encabezados YAML de SKILL.md (se importa directamente en el notebook 14)
 pyyaml==6.0.4
 # Pruebas sin claves de las skills (python -m pytest -q tests)
