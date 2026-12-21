@@ -521,9 +521,9 @@ debugpy==1.8.22 \
     --hash=sha256:feea785c7bbeb8cfd5b01a63f9061c899dc468c8be81671141a29305774fa294 \
     --hash=sha256:ffeeaf4dfe1534375902040df32a4c48f721fd35a4d4d337ac72a44d4176075b
     # via ipykernel
-deepagents==0.7.49 \
-    --hash=sha256:c72959880674859a5ca0b3a7f6c721021c5c641aecb457857a2768bd7834f2fe \
-    --hash=sha256:f98fc31fcba7ddedbe26a297793a7226e29f313d1e00630555ecf81c3762b9fb
+deepagents==0.7.50 \
+    --hash=sha256:61c8367f14b20c79b7bbd8f2d9d26ec7533165c6de35fb8f2485d6dda504af65 \
+    --hash=sha256:6b59401458bbe293c4eece40a94df5d0c5110bdb0b4127f69ab9022b93e5e4ef
     # via -r requirements.txt
 defusedxml==0.7.1 \
     --hash=sha256:1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69 \
@@ -1156,9 +1156,9 @@ langchain-mcp-adapters==0.3.2 \
     --hash=sha256:094e6b3096dbcc408417d5722f6915f164772e50c502ae3d8989405bf12c3c84 \
     --hash=sha256:61cd1a09597adb619a9bafb0642938ffc2a9463d699a753f7af0420ea46c381a
     # via -r requirements.txt
-langchain-openai==1.8.9 \
-    --hash=sha256:03830cd53989acba1fac7dc3a10401f63c996530ab0f2cf4a8e486b0a1570801 \
-    --hash=sha256:3a66b97512982f5829976f4aa7556cf777db8666db9e4be9ac5616a897ff6fb3
+langchain-openai==1.8.10 \
+    --hash=sha256:10417aff6366a9852cfb779ac657640a088344dab43a6273f5c8858dab801622 \
+    --hash=sha256:6d44725ae71b19dd5808571dd8aceeedfad62bc24232dbc39217562f86c64911
     # via -r requirements.txt
 langchain-protocol==0.0.22 \
     --hash=sha256:61267bc9f478c9df35ccdafd9fdf556b2698435232d59def54b3809bb02585bb \
