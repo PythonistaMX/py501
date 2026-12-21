@@ -43,6 +43,17 @@ updates:
       # google-genai (hasta su última versión) exige tenacity menor que 9.2.0.
       - dependency-name: "tenacity"
         versions: [">=9.2.0"]
+      # langgraph-cli 0.5.1 o superior (con el extra inmem) exige
+      # langgraph-api 0.20.1 o superior, y esa versión exige mcp 2.3 o superior.
+      # langchain-mcp-adapters 0.3.2 exige mcp menor que 2.0.0, así que
+      # langgraph-cli 0.5.1 o superior no se puede instalar junto con el resto.
+      - dependency-name: "langgraph-cli"
+        versions: [">=0.5.1"]
+      # langgraph-api (también su última versión) exige
+      # opentelemetry-exporter-prometheus menor que 0.67; la 0.67 o superior
+      # deja el lock sin solución y falla el job «validar».
+      - dependency-name: "opentelemetry-exporter-prometheus"
+        versions: [">=0.67"]
     groups:
       langchain-stack:
         patterns:
