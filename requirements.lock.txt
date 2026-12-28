@@ -521,9 +521,9 @@ debugpy==1.8.22 \
     --hash=sha256:feea785c7bbeb8cfd5b01a63f9061c899dc468c8be81671141a29305774fa294 \
     --hash=sha256:ffeeaf4dfe1534375902040df32a4c48f721fd35a4d4d337ac72a44d4176075b
     # via ipykernel
-deepagents==0.7.50 \
-    --hash=sha256:61c8367f14b20c79b7bbd8f2d9d26ec7533165c6de35fb8f2485d6dda504af65 \
-    --hash=sha256:6b59401458bbe293c4eece40a94df5d0c5110bdb0b4127f69ab9022b93e5e4ef
+deepagents==0.7.54 \
+    --hash=sha256:4b112308f54604be5664c9f26ebe433f28dc364228d03cb32eb04988e0e25224 \
+    --hash=sha256:ab729c7b1e7865a49e7e590e59885bea95e480db81c30a21ceebc7bd401b684d
     # via -r requirements.txt
 defusedxml==0.7.1 \
     --hash=sha256:1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69 \
@@ -563,9 +563,9 @@ google-auth==2.63.5 \
     --hash=sha256:bfe8f0e09f8e58e8e4c84cb05852a6ec7cfc41f843700b5ff79f3fd77e06914f \
     --hash=sha256:f3f9ca7647419e331d8e3683f4347afc0ef55e7d1f7e7d350de3291fa8dfaf42
     # via google-genai
-google-genai==3.9.0 \
-    --hash=sha256:959cf5e51d1efd1546d689b764a59a01149ce64264bbfc08289de05035e48b44 \
-    --hash=sha256:d5366ff26f7849b3c3eaa65b3f2bc9ae8c0c81fee23ed4c1d1dc9e3e5cb9fae9
+google-genai==3.12.0 \
+    --hash=sha256:5e4568139b26829212b5925462a3d3d17d76f68958289b44575a9c80fb01103c \
+    --hash=sha256:e233c0abebb06674a3f6f93ba1c98c6886f98b515e68b254a3f5a7d71962dd78
     # via
     #   -r requirements.txt
     #   langchain-google-genai
@@ -1117,21 +1117,21 @@ jupyterlab-server==2.29.0 \
     --hash=sha256:6253ab24fda184633dfbf12239a742e24a1f795eadf221f97032e1db0ce19b77 \
     --hash=sha256:d2d164e8bc14340afc1dfcc6bddfb31165800af41d94cbf6cae29d1ad96eb993
     # via jupyterlab
-langchain==1.6.0 \
-    --hash=sha256:adf42e8cd619311b518ca8a1a588ad39d2fa89e05bad9187b3a9cb06d84d97b1 \
-    --hash=sha256:efbdc7889c4b30a81da02bbc8387cf54b4c98b0abbecccebaa8f2f6a5815bcdc
+langchain==1.7.1 \
+    --hash=sha256:23d3d32b8e8b1eb0409f14d27acf0edbfd606831ee3cfc43ed9e5cfc56cec9fa \
+    --hash=sha256:764a3f4827b328217d213df3f3e984bc3af2ea74644a3a9bcffecf6329931cd1
     # via
     #   -r requirements.txt
     #   deepagents
-langchain-anthropic==1.9.1 \
-    --hash=sha256:228546f3526b4155c112b7b973e259721f158375f5919c29f907301fb0f69a1b \
-    --hash=sha256:ca04bf4c97425cff45474333fc045811dd523f077e1b3a28e9125e1079def098
+langchain-anthropic==1.9.2 \
+    --hash=sha256:6771dcebd700faf550ac755d9a17f2af2c1c661f74d2ace3538a86bdef4128cd \
+    --hash=sha256:d682d1bccb09e42d8fe3e13ff0eb0b92fc8c36066efa9ce881a526c9990200a0
     # via
     #   -r requirements.txt
     #   deepagents
-langchain-core==1.9.4 \
-    --hash=sha256:024eab72cff607554e5e4ac87d06459c92124c60a17c0f6626a43258f36c3a29 \
-    --hash=sha256:15d69607b6f25561d4c2ff3655d7a83e236af228fefc45814f4301f930ab720b
+langchain-core==1.9.6 \
+    --hash=sha256:d9ea6c5c1740cebb045b0f9d7bf05108d751ffcc97864ace27de62507048d275 \
+    --hash=sha256:da9ae579615a3b4fc03f98d8df7be08d5889efad06a08eb9fc96ab2020fb62ec
     # via
     #   -r requirements.txt
     #   deepagents
@@ -1156,9 +1156,9 @@ langchain-mcp-adapters==0.3.2 \
     --hash=sha256:094e6b3096dbcc408417d5722f6915f164772e50c502ae3d8989405bf12c3c84 \
     --hash=sha256:61cd1a09597adb619a9bafb0642938ffc2a9463d699a753f7af0420ea46c381a
     # via -r requirements.txt
-langchain-openai==1.8.10 \
-    --hash=sha256:10417aff6366a9852cfb779ac657640a088344dab43a6273f5c8858dab801622 \
-    --hash=sha256:6d44725ae71b19dd5808571dd8aceeedfad62bc24232dbc39217562f86c64911
+langchain-openai==1.8.11 \
+    --hash=sha256:0c526ad2803b02a080cbb8fa26512bafa9fe663bfe7130a1154d1cecfd40c1f5 \
+    --hash=sha256:5d7c6f546685d3c6226d0fee2ed1ee979b9c3562ede93f24d691aa69392e2a9d
     # via -r requirements.txt
 langchain-protocol==0.0.22 \
     --hash=sha256:61267bc9f478c9df35ccdafd9fdf556b2698435232d59def54b3809bb02585bb \
@@ -1171,9 +1171,9 @@ langchain-text-splitters==1.2.0 \
     --hash=sha256:b1910bc42bc4b708411f0df009b7f1b6fdcc96e52f0847f6a5a5c70deec4b91f \
     --hash=sha256:be4e5b288ee7cd5c20c47f540cb359732cb2c83980ce4bab34120f63d1e40f76
     # via -r requirements.txt
-langgraph==1.3.3 \
-    --hash=sha256:33a43da1c942fa2bb8df911108fc879037663d181736f1ad2b417fb6c3f2cb94 \
-    --hash=sha256:971ad22dcb0c3e613ca58f1a1d63a1baa7661cec108ef23eb10b573e0ca5a978
+langgraph==1.3.5 \
+    --hash=sha256:13bd5c5a47b3a16b0b5b7eb8d760517f16033bd2d8af1a04377b0a0c03651636 \
+    --hash=sha256:4648dbd433761e0a38049e470225ad17c9163808beb1c8fabc7019f166a2dd14
     # via
     #   -r requirements.txt
     #   deepagents
@@ -1218,9 +1218,9 @@ langgraph-sdk==0.4.17 \
     #   langgraph
     #   langgraph-api
     #   langgraph-cli
-langsmith==0.16.12 \
-    --hash=sha256:b65956df0c2719847422cc2fbc786b21c231d4d5f98d0c8ed543d0a087c87bb9 \
-    --hash=sha256:ec50cb512c089998425dd9fc44940929e4621dc85d8205ff12f817a8d3c55063
+langsmith==0.18.0 \
+    --hash=sha256:10def7d947a0003d59ef183df32f3c31ae68e77334a43e1ca5d010405dc39477 \
+    --hash=sha256:60af85be6e2386dcb54f006ef2836e81639e38a6f7ddf7e81a28c06012b6d103
     # via
     #   -r requirements.txt
     #   deepagents
